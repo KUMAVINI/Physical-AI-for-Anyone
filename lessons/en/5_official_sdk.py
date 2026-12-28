@@ -1,7 +1,8 @@
 """5. Walk with the official SDK of Unitree"""
 # From here on the code looks like the code for a real G1.
 # G1() from the lessons before works like this inside.
-# It is for the simulation. Do not run it on a real robot as it is.
+# It is for the simulation and may not work properly on
+# a real robot.
 import time
 from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
 from unitree_sdk2py.g1.arm.g1_arm_action_client import G1ArmActionClient, action_map

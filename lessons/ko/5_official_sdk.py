@@ -1,7 +1,8 @@
 """5. 유니트리 공식 SDK로 걷기"""
 # 여기부터는 실제 G1에 쓰는 코드와 같은 모양입니다.
 # 지금까지 쓴 G1()도 속에서는 이렇게 일합니다.
-# 시뮬레이션용입니다. 실제 로봇에서 그대로 실행하지 마세요.
+# 시뮬레이션용이라 실제 로봇에서는 제대로 동작하지
+# 않을 수 있습니다.
 import time
 from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
 from unitree_sdk2py.g1.arm.g1_arm_action_client import G1ArmActionClient, action_map

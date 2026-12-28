@@ -1,7 +1,7 @@
 """5. 用宇树官方 SDK 行走"""
 # 从这里开始，代码的写法和真实 G1 上的一样。
 # 之前用的 G1() 内部也是这样工作的。
-# 这是给模拟用的，请不要直接在真实机器人上运行。
+# 这是给模拟用的，在真实机器人上可能无法正常运行。
 import time
 from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
 from unitree_sdk2py.g1.arm.g1_arm_action_client import G1ArmActionClient, action_map

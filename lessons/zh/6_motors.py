@@ -1,7 +1,7 @@
 """6. 亲自控制每一个电机"""
 # 关闭机器人的平衡控制，由脚本接管 29 个电机。
 # 为了不让它摔倒，模拟器会把机器人吊在绳子上。
-# 这是给模拟用的，请不要直接在真实机器人上运行。
+# 这是给模拟用的，在真实机器人上可能无法正常运行。
 import math
 import time
 from unitree_sdk2py.comm.motion_switcher.motion_switcher_client import MotionSwitcherClient

@@ -1,7 +1,8 @@
 """6. 모터를 하나씩 직접 움직이기"""
 # 로봇의 균형 잡기를 끄고 29개 모터를 스크립트가 맡습니다.
 # 넘어지지 않게 시뮬레이터가 로봇을 줄에 매답니다.
-# 시뮬레이션용입니다. 실제 로봇에서 그대로 실행하지 마세요.
+# 시뮬레이션용이라 실제 로봇에서는 제대로 동작하지
+# 않을 수 있습니다.
 import math
 import time
 from unitree_sdk2py.comm.motion_switcher.motion_switcher_client import MotionSwitcherClient

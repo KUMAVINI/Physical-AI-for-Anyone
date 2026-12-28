@@ -1,7 +1,8 @@
 """6. Move every motor yourself"""
 # Turns the balance of the robot off and takes over all 29 motors.
 # The simulator hangs the robot on a rope so that it cannot fall.
-# It is for the simulation. Do not run it on a real robot as it is.
+# It is for the simulation and may not work properly on
+# a real robot.
 import math
 import time
 from unitree_sdk2py.comm.motion_switcher.motion_switcher_client import MotionSwitcherClient

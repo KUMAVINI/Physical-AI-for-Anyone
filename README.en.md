@@ -10,7 +10,7 @@ This simulator for Windows lets you try and learn all of that without an expensi
 ![The robot recognises things in the living room with its head camera](docs/ai.en.jpg)
 
 > [!IMPORTANT]
-> **A simulation is not reality.** This program is for trying things out and learning, and it was never tested on a real robot. Code and AI that work here can fail on a real robot or injure people, so do not run them there as they are. [How the simulation differs from reality](#how-the-simulation-differs-from-reality) explains the differences.
+> **A simulation is not reality.** This program is for trying things out and learning, and it was not tested on a real robot. Code and AI made here may not work properly on a real robot. [How the simulation differs from reality](#how-the-simulation-differs-from-reality) explains the differences.
 
 This is an unofficial hobby project. It has no connection with Unitree Robotics.
 
@@ -204,11 +204,11 @@ Things that work in a simulation often fail on a real robot. This is called the 
 | Walking and gestures | A reinforcement learning policy published by Unitree with a speed correction, and newly made gestures | The software of the real product is different |
 | After a fall | A button puts it back on its feet. The robot does not get up by itself | The robot breaks, and a body of about 35 kg can injure people |
 
-**Please keep to this with a real robot.**
+**If you want to try it on a real robot**
 
-- Do not run code from here or an AI trained here on a real robot as it is. Code for the official SDK also commands the movements of a real G1.
-- Follow the manual and the safety rules of the manufacturer first. Have an emergency stop, a safety rope and enough free space, and start slowly together with experienced people.
-- This program comes without any warranty under the [MIT License](LICENSE). Do not use it to judge the safety or the performance of a real robot.
+- Code from here and an AI trained here may not work properly on a real robot. Code for the official SDK sends the same commands to a real G1, so please check it first.
+- It is best to read the manual and the safety rules of the manufacturer first, to have an emergency stop and enough free space, and to start slowly.
+- This program comes without warranty under the [MIT License](LICENSE), and it does not guarantee safety or performance on a real robot.
 
 ## No connection to the outside
 
