@@ -1,0 +1,7 @@
+runtime/
+.tools/
+.venv/
+my/
+__pycache__/
+*.zip
+MUJOCO_LOG.TXT

@@ -1,0 +1,23 @@
+[project]
+name = "hello-g1"
+version = "0.1.0"
+description = "Meet the Unitree G1 in a simulation that runs entirely on your own Windows PC"
+requires-python = "==3.12.*"
+dependencies = [
+    "cyclonedds==11.1.1",
+    "mujoco==3.11.0",
+    "numpy>=2.2,<3",
+    "onnxruntime==1.32.0",
+    "pyside6-essentials==6.12.1",
+    "pyyaml>=6.0.2",
+    "unitree-sdk2py",
+]
+
+[tool.uv]
+package = false
+# The official SDK asks for CycloneDDS 0.10.2, which has no package for this Python on Windows, and for OpenCV,
+# which only its camera examples need.
+override-dependencies = ["cyclonedds==11.1.1", "opencv-python; sys_platform == 'never'"]
+
+[tool.uv.sources]
+unitree-sdk2py = { url = "https://github.com/unitreerobotics/unitree_sdk2_python/archive/814556d15970dd2ecf1c9984e845ca02ab07e206.zip" }
