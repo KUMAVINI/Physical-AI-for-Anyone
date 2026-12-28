@@ -5,7 +5,7 @@ if exist "runtime\pythonw.exe" (
   exit /b
 )
 chcp 65001 >nul
-echo https://github.com/KUMAVINI/Physical-AI-Simulator/releases
+echo https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases
 echo.
 echo runtime 폴더가 없습니다. 위 주소에서 ZIP을 받아 풀면 바로 켜집니다.
 echo 소스로 직접 준비하는 방법은 README.ko.md의 개발자용 부분에 있습니다.

@@ -1,5 +1,5 @@
 [project]
-name = "Physical-AI-Simulator"
+name = "Physical-AI-for-Anyone"
 version = "0.2.0"
 description = "Physical AI for everyone to try and learn, with a simulated robot that runs entirely on your own Windows PC"
 requires-python = "==3.12.*"

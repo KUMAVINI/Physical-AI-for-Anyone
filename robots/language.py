@@ -4,7 +4,7 @@ import os
 from robots import HOME
 from robots.texts import TEXTS
 
-PROGRAM = "Physical-AI-Simulator"
+PROGRAM = "Physical-AI-for-Anyone"
 NAMES = {"ko": "한국어", "en": "English", "zh": "简体中文"}
 FONTS = {"ko": "Malgun Gothic", "en": "Segoe UI", "zh": "Microsoft YaHei UI"}
 FILE = HOME / "my" / "language.txt"

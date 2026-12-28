@@ -101,7 +101,7 @@ wheels = [
 ]
 
 [[package]]
-name = "physical-ai-simulator"
+name = "physical-ai-for-anyone"
 version = "0.2.0"
 source = { virtual = "." }
 dependencies = [

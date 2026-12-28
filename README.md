@@ -1,4 +1,4 @@
-# Physical-AI-Simulator
+# Physical-AI-for-Anyone
 
 **English** · [한국어](README.ko.md) · [简体中文](README.zh.md)
 
@@ -35,7 +35,7 @@ This is an unofficial hobby project. It has no connection with Unitree Robotics.
 
 ## Getting started
 
-1. Download the ZIP from the [Releases](https://github.com/KUMAVINI/Physical-AI-Simulator/releases) and extract it anywhere.
+1. Download the ZIP from the [Releases](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) and extract it anywhere.
 2. Double-click `start.bat`.
 
 Python and everything else it needs is included, so there is nothing to install. If Windows says that it cannot verify the publisher when you start it for the first time, choose `Run`.

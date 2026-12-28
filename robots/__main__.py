@@ -29,7 +29,7 @@ def start():
 
 
 if __name__ == "__main__":
-    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("KUMAVINI.PhysicalAISimulator")      # its own icon in the taskbar
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("KUMAVINI.PhysicalAIforAnyone")      # its own icon in the taskbar
     code, problem = start()
     if problem:
         ctypes.windll.user32.MessageBoxW(None, problem, PROGRAM, 0x10)

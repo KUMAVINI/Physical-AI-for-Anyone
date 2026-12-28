@@ -1,4 +1,4 @@
-# Physical-AI-Simulator
+# Physical-AI-for-Anyone
 
 [English](README.md) · [한국어](README.ko.md) · **简体中文**
 
@@ -35,7 +35,7 @@
 
 ## 开始使用
 
-1. 从 [Releases](https://github.com/KUMAVINI/Physical-AI-Simulator/releases) 下载 ZIP，解压到任意位置。
+1. 从 [Releases](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) 下载 ZIP，解压到任意位置。
 2. 双击 `start.bat`。
 
 Python 和所需组件都已包含在内，不需要另外安装。第一次启动时，如果 Windows 提示无法验证发布者，请点击 `运行`。

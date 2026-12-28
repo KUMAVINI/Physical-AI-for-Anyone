@@ -1,4 +1,4 @@
-# Physical-AI-Simulator
+# Physical-AI-for-Anyone
 
 [English](README.md) · **한국어** · [简体中文](README.zh.md)
 
@@ -35,7 +35,7 @@
 
 ## 시작하기
 
-1. [Releases](https://github.com/KUMAVINI/Physical-AI-Simulator/releases)에서 ZIP을 받아 원하는 곳에 풉니다.
+1. [Releases](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases)에서 ZIP을 받아 원하는 곳에 풉니다.
 2. `start.bat`을 더블 클릭합니다.
 
 파이썬과 필요한 부품이 모두 들어 있어서 따로 설치할 것이 없습니다. 처음 켤 때 윈도우가 게시자를 확인할 수 없다고 물으면 `실행`을 누르세요.
