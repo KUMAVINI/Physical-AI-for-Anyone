@@ -1,6 +1,6 @@
 # Physical-AI-Simulator
 
-[한국어](README.md) · [English](README.en.md) · **简体中文**
+[English](README.md) · [한국어](README.ko.md) · **简体中文**
 
 **没有真实机器人，人人也能体验和学习具身智能（Physical AI）**
 
@@ -234,12 +234,12 @@ robot.turn(90)      # 左转 90 度
 
 | 部分 | 制作方 | 许可证 |
 |---|---|---|
-| 机器人模型、官方示例、Python SDK | Unitree Robotics | BSD-3-Clause |
-| 行走策略 | Unitree Robotics | Apache-2.0 |
-| MuJoCo | Google DeepMind | Apache-2.0 |
-| ONNX Runtime | Microsoft | MIT |
-| Qt for Python | The Qt Company | LGPL-3.0 |
-| Eclipse Cyclone DDS | Eclipse Foundation | EPL-2.0 或 BSD-3-Clause |
+| [机器人模型](https://github.com/unitreerobotics/unitree_mujoco)、[Python SDK 和官方示例](https://github.com/unitreerobotics/unitree_sdk2_python) | Unitree Robotics | BSD-3-Clause |
+| [行走策略](https://github.com/unitreerobotics/unitree_rl_lab) | Unitree Robotics | Apache-2.0 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | Google DeepMind | Apache-2.0 |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Microsoft | MIT |
+| [Qt for Python](https://doc.qt.io/qtforpython-6/) | The Qt Company | LGPL-3.0 |
+| [Eclipse Cyclone DDS](https://github.com/eclipse-cyclonedds/cyclonedds-python) | Eclipse Foundation | EPL-2.0 或 BSD-3-Clause |
 
 完整列表、许可证原文的位置以及 Qt 源代码的获取方式见 [licenses](licenses/README.md)。`files` 文件夹中的宇树文件是未经修改的原文件，来源见 [files/README.md](files/README.md)。G1 和 Unitree 是宇树的产品名称和商标。
 

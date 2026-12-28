@@ -46,7 +46,7 @@ if ($Zip) {
     $name = "$root\" + (('name', 'version' | ForEach-Object { [regex]::Match($about, "(?m)^$_ = `"(.+?)`"").Groups[1].Value }) -join '-') + '.zip'
     if (Test-Path $name) { Remove-Item $name }
     Push-Location $root
-    $parts = 'start.bat', 'README.md', 'README.en.md', 'README.zh.md', 'LICENSE', 'licenses', 'docs', 'robots', 'fast', 'lessons', 'files', 'runtime'
+    $parts = 'start.bat', 'README.md', 'README.ko.md', 'README.zh.md', 'LICENSE', 'licenses', 'docs', 'robots', 'fast', 'lessons', 'files', 'runtime'
     & "$env:SystemRoot\System32\tar.exe" -a -c -f $name --exclude __pycache__ --exclude fast/target @parts
     $code = $LASTEXITCODE
     Pop-Location

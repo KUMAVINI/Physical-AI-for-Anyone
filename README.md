@@ -1,274 +1,274 @@
 # Physical-AI-Simulator
 
-**한국어** · [English](README.en.md) · [简体中文](README.zh.md)
+**English** · [한국어](README.ko.md) · [简体中文](README.zh.md)
 
-**로봇이 없어도 누구나 체험하며 배우는 피지컬 AI**
+**Physical AI for everyone to try and learn, without a real robot**
 
-피지컬 AI는 로봇처럼 몸이 있는 AI입니다. 주변을 인식하고, 판단하고, 몸을 움직입니다.
-이 프로그램은 비싼 로봇 없이도 그 과정을 직접 체험하고 배워 볼 수 있게 만든 윈도우용 시뮬레이터입니다. 로봇을 키보드로 조종하고, AI에게 미션을 가르치고, 파이썬으로 움직여 보세요. 코딩을 몰라도 시작할 수 있습니다. 지금 만날 수 있는 로봇은 휴머노이드 유니트리 G1입니다.
+Physical AI is AI with a body, such as a robot. It perceives what is around it, decides what to do, and moves.
+This simulator for Windows lets you try and learn all of that without an expensive robot. Control the robot with the keyboard, teach a mission to an AI, and move it with Python. You can start without knowing how to code. The robot you can meet so far is the humanoid Unitree G1.
 
-![거실 맵에서 헤드 카메라로 물건을 인식하는 로봇](docs/ai.jpg)
+![The robot recognises things in the living room with its head camera](docs/ai.en.jpg)
 
 > [!IMPORTANT]
-> **시뮬레이션은 현실과 다릅니다.** 이 프로그램은 체험과 학습용이고, 실제 로봇에서 시험하지 않았습니다. 여기서 만든 코드와 AI는 실제 로봇에서는 제대로 동작하지 않을 수 있습니다. 무엇이 다른지는 [시뮬레이션과 현실의 차이](#시뮬레이션과-현실의-차이)에 정리했습니다.
+> **A simulation is not reality.** This program is for trying things out and learning, and it was not tested on a real robot. Code and AI made here may not work properly on a real robot. [How the simulation differs from reality](#how-the-simulation-differs-from-reality) explains the differences.
 
-취미로 만든 비공식 프로젝트이며 유니트리(Unitree Robotics)와 관련이 없습니다.
+This is an unofficial hobby project. It has no connection with Unitree Robotics.
 
-## 주요 기능
+## Features
 
-| 기능 | 내용 |
+| Feature | What it does |
 |---|---|
-| **키보드 조종** | 걷기, 옆걸음, 회전. 로봇은 물리 시뮬레이션 속에서 스스로 균형을 잡습니다 |
-| **제스처 8가지** | 손 흔들기, 인사, 만세, 박수, 악수, 하이파이브, 안아 주기, 파이팅 |
-| **물리 실험** | 로봇과 물건을 클릭해서 밀기, 넘어뜨리기, 일시 정지 |
-| **맵 4개와 미션 3개** | 스튜디오, 축구장, 물류창고, 거실. 공, 콘, 박스를 차고 밀 수 있습니다 |
-| **헤드 카메라와 라이다** | 로봇이 보는 화면, 인식한 물건, 주변까지의 거리를 실시간으로 표시합니다 |
-| **AI 모방 학습** | 직접 해 보인 데모로 신경망을 학습시켜 로봇이 혼자 미션을 하게 합니다 |
-| **파이썬 코딩** | 프로그램 안의 편집기에서 바로 실행하고, 예제 9개로 단계별로 배웁니다 |
-| **유니트리 공식 SDK** | 공식 파이썬 SDK로 쓴 G1 코드를 윈도우에서 실행합니다 |
-| **3개 언어** | 한국어, 영어, 중국어(간체). 창과 예제를 모두 바꿔 볼 수 있습니다 |
-| **완전 오프라인** | 외부 통신이 없습니다. 모든 계산과 학습을 내 PC에서 합니다 |
+| **Keyboard control** | Walk, step sideways, turn. The robot keeps its own balance in a physics simulation |
+| **8 gestures** | Wave, bow, hands up, clap, shake hands, high five, hug, cheer |
+| **Physics experiments** | Click the robot or things to push them, make it fall, pause |
+| **4 maps, 3 missions** | Studio, soccer field, warehouse, living room. Balls, cones and boxes can be kicked and pushed |
+| **Head camera and lidar** | Shows live what the robot sees, which things it recognises, and how far away everything is |
+| **Imitation learning** | Your own demos train neural networks, and then the robot does the mission alone |
+| **Python** | Run code in the built-in editor and learn step by step with 9 lessons |
+| **Official Unitree SDK** | G1 code written for the official Python SDK runs on Windows |
+| **3 languages** | Korean, English and Simplified Chinese, for the window and the lessons |
+| **Completely offline** | No connection to the outside. All computing and training happens on your PC |
 
-| 축구장 | 물류창고 | 거실 |
+| Soccer field | Warehouse | Living room |
 |---|---|---|
-| ![축구장 맵](docs/field.jpg) | ![물류창고 맵](docs/depot.jpg) | ![거실 맵](docs/living.jpg) |
+| ![Soccer field](docs/field.jpg) | ![Warehouse](docs/depot.jpg) | ![Living room](docs/living.jpg) |
 
-## 시작하기
+## Getting started
 
-1. [Releases](https://github.com/KUMAVINI/Physical-AI-Simulator/releases)에서 ZIP을 받아 원하는 곳에 풉니다.
-2. `start.bat`을 더블 클릭합니다.
+1. Download the ZIP from the [Releases](https://github.com/KUMAVINI/Physical-AI-Simulator/releases) and extract it anywhere.
+2. Double-click `start.bat`.
 
-파이썬과 필요한 부품이 모두 들어 있어서 따로 설치할 것이 없습니다. 처음 켤 때 윈도우가 게시자를 확인할 수 없다고 물으면 `실행`을 누르세요.
+Python and everything else it needs is included, so there is nothing to install. If Windows says that it cannot verify the publisher when you start it for the first time, choose `Run`.
 
 | | |
 |---|---|
-| 운영체제 | 64비트 윈도우. 윈도우 11에서 확인했습니다 |
-| 그래픽 | OpenGL 4.1을 지원하는 그래픽카드 권장. 지원하지 않으면 단순한 그래픽으로 자동 전환됩니다 |
-| 메모리 | 이 프로그램이 약 1.2 GB를 씁니다 |
-| 디스크 | 약 300 MB |
+| System | 64-bit Windows. Tested on Windows 11 |
+| Graphics | A graphics card with OpenGL 4.1 is recommended. Without it, the program switches to simpler graphics on its own |
+| Memory | The program uses about 1.2 GB |
+| Disk | About 300 MB |
 
-## 화면 구성
+## The window
 
-- **왼쪽**은 시뮬레이션 화면입니다. 왼쪽 위에 로봇의 상태와 지금 맵의 미션이 나옵니다.
-- **오른쪽 위** 버튼으로 맵을 바꿉니다.
-- **오른쪽 탭**은 세 가지입니다. `조종`은 버튼으로 움직이기, `코드`는 파이썬, `AI`는 카메라와 학습입니다.
-- **탭 줄 오른쪽 끝**에서 언어를 바꿉니다. 처음에는 윈도우의 언어를 따릅니다.
+- **On the left** is the simulation. Its top left corner shows the state of the robot and the mission of the map.
+- **The buttons at the top right** change the map.
+- **The three tabs on the right** are `Control` for moving with buttons, `Code` for Python, and `AI` for the camera and the training.
+- **At the right end of the tabs** you can change the language. At first it follows the language of Windows.
 
-## 사용법
+## How to use it
 
-### 1. 조종하기
+### 1. Control the robot
 
-시뮬레이션 화면을 한 번 클릭하고 키보드를 쓰면 됩니다. `조종` 탭의 버튼으로도 같은 일을 할 수 있습니다.
+Click the simulation once, then use the keyboard. The buttons in the `Control` tab do the same.
 
-| 하고 싶은 것 | 방법 |
+| What you want | How |
 |---|---|
-| 앞뒤로 걷기 | <kbd>W</kbd> <kbd>S</kbd> 또는 <kbd>↑</kbd> <kbd>↓</kbd> |
-| 옆으로 걷기 | <kbd>A</kbd> <kbd>D</kbd> |
-| 회전 | <kbd>Q</kbd> <kbd>E</kbd> 또는 <kbd>←</kbd> <kbd>→</kbd> |
-| 빠르게 | <kbd>Shift</kbd>를 함께 누르기 (앞으로 초당 0.5 m → 1.0 m) |
-| 제스처 | <kbd>1</kbd> ~ <kbd>8</kbd> |
-| 로봇이나 물건 밀기 | 클릭. 세게 밀려면 <kbd>Shift</kbd> + 클릭 |
-| 넘어졌을 때 일으켜 세우기 | <kbd>R</kbd> |
-| 시점 바꾸기 | 바닥이나 배경을 드래그, 마우스 휠로 줌 |
-| 일시 정지 | <kbd>Space</kbd> |
-| 처음 위치로 | `조종` 탭의 `맵 리셋` |
+| Walk forward and back | <kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> |
+| Step sideways | <kbd>A</kbd> <kbd>D</kbd> |
+| Turn | <kbd>Q</kbd> <kbd>E</kbd> or <kbd>←</kbd> <kbd>→</kbd> |
+| Go faster | Hold <kbd>Shift</kbd> as well (forward 0.5 m/s → 1.0 m/s) |
+| Gestures | <kbd>1</kbd> to <kbd>8</kbd> |
+| Push the robot or a thing | Click it. <kbd>Shift</kbd> + click pushes hard |
+| Stand it up after a fall | <kbd>R</kbd> |
+| Change the view | Drag the floor or the background, zoom with the mouse wheel |
+| Pause | <kbd>Space</kbd> |
+| Back to the start | `Reset map` in the `Control` tab |
 
-세게 밀면 정말로 넘어집니다. 살짝 밀었을 때와 비교해 보세요. 속도는 시험해 본 범위(앞 1.0, 뒤 0.5, 옆 0.3 m/s, 회전 초당 34도)로 제한합니다.
+A hard push really makes it fall. Compare that with a gentle one. The speed is limited to the range that was tested: forward 1.0, back 0.5, sideways 0.3 m/s, turning 34 degrees a second.
 
-### 2. 맵과 미션
+### 2. Maps and missions
 
-| 맵 | 미션 | 성공 조건 |
+| Map | Mission | Done when |
 |---|---|---|
-| 스튜디오 | 없음. 조종과 코드를 연습하는 넓은 공간 | |
-| 축구장 | 공을 골대에 넣기 | 공이 골라인을 넘으면 성공 |
-| 물류창고 | 부딪히지 않고 그린 존까지 가기 | 그린 존에 들어가면 성공. 부딪힌 횟수도 알려 줍니다 |
-| 거실 | 빨간 박스를 초록 매트로 밀기 | 박스가 매트 위에 올라가면 성공 |
+| Studio | None. A wide space to practise control and code | |
+| Soccer field | Get the ball into the goal | The ball is behind the goal line |
+| Warehouse | Walk to the green zone without bumping into anything | It stands in the green zone. It also tells how often it bumped into something |
+| Living room | Push the red box onto the green mat | The box is on the mat |
 
-로봇은 물건을 손으로 잡지 못합니다. 공과 박스는 걸어가서 몸으로 차거나 밉니다.
+The robot cannot grasp things with its hands. It walks to the ball and the boxes and kicks or pushes them with its body.
 
-### 3. AI에게 미션 가르치기
+### 3. Teach a mission to the AI
 
-`AI` 탭에서는 **모방 학습**을 체험합니다. 사람이 해 보인 데모를 보고 신경망이 따라 배우는 방법으로, 실제 로봇 연구에서도 널리 씁니다.
+The `AI` tab lets you try **imitation learning**: neural networks learn by copying what a person demonstrates. Research with real robots uses it widely.
 
-1. 맵을 고르고 `AI` 탭을 엽니다.
-2. `1 데모 녹화`를 누르고 키보드로 미션을 직접 해 봅니다. 성공할 때마다 데모가 하나 저장되고, 물건이나 목표의 위치가 바뀌면서 다시 시작합니다. 세 번 이상 하면 좋습니다.
-3. `2 AI 학습`을 누릅니다. 보통 1~2초면 끝나고, 데모와의 오차가 얼마나 줄었는지 보여 줍니다.
-4. `3 AI 자동 실행`을 누르고 지켜봅니다. 매번 처음 보는 위치에서 혼자 미션을 하고, 성공 횟수가 화면에 나옵니다. 45초 안에 못 하거나 넘어지면 실패로 셉니다.
+1. Choose a map and open the `AI` tab.
+2. Press `1 Record demos` and do the mission yourself with the keyboard. Every success is saved as a demo, and then it starts again with the things or the target in another place. Three times or more is good.
+3. Press `2 Train AI`. This usually takes 1 to 2 seconds and shows how much the error against your demos went down.
+4. Press `3 Run AI` and watch. The robot does the mission alone from new places each time, and the window counts its successes. A fall, or more than 45 seconds, counts as a failure.
 
-잘 못하면 데모를 더 녹화하고 다시 학습하세요. AI는 데모에서 본 만큼만 할 수 있어서, 같은 방법으로 깔끔하게 보여 줄수록 잘 배웁니다.
+If it does not do well, record more demos and train again. The AI can only do what it has seen, so it learns best from demos that are clean and always done in the same way.
 
-AI가 판단하는 과정은 이렇습니다.
+This is how the AI decides:
 
-| 단계 | 여기서 하는 일 |
+| Step | What happens here |
 |---|---|
-| 인식 | 물건과 목표의 방향과 거리, 라이다 13방향. 모두 숫자 21개 |
-| 판단 | 뉴런 64개짜리 층이 2개 있는 작은 신경망 6개가 각자 답을 내고 평균을 냅니다 |
-| 행동 | 앞뒤, 좌우, 회전 속도 3개. 1초에 10번 다시 정합니다 |
+| Perceive | Direction and distance of the thing and the target, and the lidar in 13 directions: 21 numbers in all |
+| Decide | 6 small neural networks with 2 layers of 64 neurons each give an answer, and the average counts |
+| Act | 3 speeds: forward, sideways, turning. They are decided anew 10 times a second |
 
-키보드 입력을 흉내 낸 스크립트로 데모를 만들어 재 보니, 처음 보는 위치 12곳에서 이만큼 성공했습니다. 사람이 녹화한 데모로 하면 결과가 다를 수 있습니다.
+Measured with demos from a script that imitates key presses, it succeeded this often from 12 new places. Demos recorded by a person can give other results.
 
-| 데모 수 | 축구장 | 물류창고 | 거실 |
+| Demos | Soccer field | Warehouse | Living room |
 |---|---|---|---|
-| 3개 | 11 / 12 | 12 / 12 | 11 / 12 |
-| 6개 | 12 / 12 | 12 / 12 | 12 / 12 |
+| 3 | 11 / 12 | 12 / 12 | 11 / 12 |
+| 6 | 12 / 12 | 12 / 12 | 12 / 12 |
 
-데모는 `my` 폴더에 맵마다 저장됩니다. 학습 결과는 저장하지 않으므로, 프로그램을 다시 켜면 `2 AI 학습`을 한 번 더 누르세요.
+The demos of each map are saved in the folder `my`. The trained networks are not, so press `2 Train AI` once more after you restart the program.
 
-### 4. 파이썬으로 움직이기
+### 4. Move it with Python
 
-`코드` 탭에서 예제를 고르고 <kbd>F5</kbd>를 누르면 화면 속 로봇이 바로 움직입니다.
+Choose a lesson in the `Code` tab and press <kbd>F5</kbd>. The robot in the window moves right away.
 
 ```python
 from robots import G1
 
 robot = G1()
-robot.say("안녕하세요!")
+robot.say("Hello!")
 robot.wave()
-robot.walk(1)       # 앞으로 1 m
-robot.turn(90)      # 왼쪽으로 90도
+robot.walk(1)       # 1 m forward
+robot.turn(90)      # 90 degrees to the left
 ```
 
-![코드 탭에서 예제를 실행하는 모습](docs/code.jpg)
+![A lesson running in the Code tab](docs/code.en.jpg)
 
-| 예제 | 배우는 것 |
+| Lesson | What you learn |
 |---|---|
-| 1. 인사하기 | 첫 명령 |
-| 2. 네모 그리며 걷기 | 반복문, 걷기와 회전 |
-| 3. 밀면 알아채기 | 센서 읽기 |
-| 4. 나만의 춤 만들기 | 팔과 허리 관절 |
-| 5. 유니트리 공식 SDK로 걷기 | 실제 G1과 같은 명령 체계 |
-| 6. 모터를 하나씩 직접 움직이기 | 저수준 제어 |
-| 7. 공 찾아 골 넣기 | 헤드 카메라로 인식, 판단, 행동 반복하기 |
-| 8. 장애물 피해 가기 | 라이다로 빈 길 찾기 |
-| 9. 카메라 영상에서 색 찾기 | 픽셀에서 물건을 직접 찾는 컴퓨터 비전 |
+| 1. Say hello | First commands |
+| 2. Walk in a square | Loops, walking and turning |
+| 3. Notice a push | Reading sensors |
+| 4. Make your own dance | Joints of the arms and the waist |
+| 5. Walk with the official SDK of Unitree | The same commands as for a real G1 |
+| 6. Move every motor yourself | Low-level control |
+| 7. Find the ball and score | Perceive, decide and act again and again with the head camera |
+| 8. Walk around obstacles | Finding a free way with the lidar |
+| 9. Find colours in the camera picture | Computer vision: finding things in the pixels |
 
-- 고친 코드는 `my` 폴더에 자동으로 저장됩니다. `원래대로`를 누르면 처음 예제로 돌아갑니다.
-- `새로 만들기`로 내 스크립트를 만들 수 있습니다.
-- 오류가 나면 문제가 생긴 줄이 빨갛게 표시됩니다.
-- VS Code 같은 다른 편집기를 써도 됩니다. 파이썬으로 `runtime\python.exe`를 고르고, 시뮬레이터를 켜 둔 채 실행하세요.
+- Changed code is saved in the folder `my` on its own. `Reset` brings back the original lesson.
+- `New` creates a script of your own.
+- After an error, the line that caused it is marked in red.
+- Other editors such as VS Code work too. Choose `runtime\python.exe` as Python and run your script while the simulator is open.
 
-**움직이기**
+**Moving**
 
-| 명령 | 뜻 |
+| Command | Meaning |
 |---|---|
-| `walk(1)` `side(0.5)` `turn(90)` | 앞으로 1 m, 왼쪽으로 0.5 m, 왼쪽으로 90도. 음수면 반대쪽 |
-| `move(0.5, 0, 0)` `stop()` | 앞, 왼쪽 속도(m/s)와 회전 속도(도/초)로 계속 움직이기, 멈추기 |
-| `wave()` `bow()` `hands_up()` `clap()` `shake_hand()` `high_five()` `hug()` `cheer()` | 제스처 |
-| `pose(1, left_elbow=90)` `relax()` | 팔과 허리 관절을 1초 동안 원하는 각도로, 그리고 놓아주기 |
-| `say("안녕")` `light(0, 255, 0)` | 말풍선, 머리 색 |
+| `walk(1)` `side(0.5)` `turn(90)` | 1 m forward, 0.5 m to the left, 90 degrees to the left. Negative numbers go the other way |
+| `move(0.5, 0, 0)` `stop()` | Keep moving with these speeds forward and left (m/s) and turning (degrees/s), and stop |
+| `wave()` `bow()` `hands_up()` `clap()` `shake_hand()` `high_five()` `hug()` `cheer()` | Gestures |
+| `pose(1, left_elbow=90)` `relax()` | Move joints of the arms and the waist to these angles within 1 second, and let go |
+| `say("Hi")` `light(0, 255, 0)` | Speech bubble, colour of the head |
 
-**맵과 인식**
+**Maps and perception**
 
-| 명령 | 뜻 |
+| Command | Meaning |
 |---|---|
-| `map("축구장")` | 맵 바꾸기. `"물류창고"` `"거실"` `"스튜디오"`도 됩니다 |
-| `done` `target` | 미션을 끝냈는지, 목표까지의 거리와 방향 |
-| `see()` `find("공")` | 헤드 카메라에 보이는 물건 전부, 또는 하나의 이름, 거리, 방향 |
-| `distance(30, width=40)` | 라이다. 왼쪽 30도를 중심으로 폭 40도 안에서 가장 가까운 거리(m) |
-| `picture()` | 헤드 카메라 영상. 120 × 160픽셀의 NumPy 배열 |
+| `map("soccer field")` | Change the map. Also `"warehouse"`, `"living room"` and `"studio"` |
+| `done` `target` | Whether the mission is done, and the distance and direction of the target |
+| `see()` `find("ball")` | Name, distance and direction of everything the head camera sees, or of one thing |
+| `distance(30, width=40)` | Lidar: metres to the nearest thing within 40 degrees around 30 degrees to the left |
+| `picture()` | Picture of the head camera, a NumPy array with 120 × 160 pixels |
 
-맵과 물건의 이름은 세 언어 모두 통합니다. `find("공")`과 `find("ball")`은 같습니다.
+The names of maps and things work in all three languages: `find("ball")` and `find("공")` are the same.
 
-**로봇의 상태**
+**State of the robot**
 
-| 명령 | 뜻 |
+| Command | Meaning |
 |---|---|
-| `position` `heading` `tilt` `fallen` `joints` | 위치, 방향, 기울기, 넘어졌는지, 관절 각도 |
-| `home()` `get_up()` `wait(1)` | 처음 위치로, 일으켜 세우기, 1초 기다리기 |
+| `position` `heading` `tilt` `fallen` `joints` | Place, direction, how far it leans, whether it has fallen, angles of the joints |
+| `home()` `get_up()` `wait(1)` | Back to the start, stand up, wait 1 second |
 
-### 5. 공식 SDK 코드 실행하기
+### 5. Run code for the official SDK
 
-[유니트리 공식 파이썬 SDK](https://github.com/unitreerobotics/unitree_sdk2_python)로 쓴 G1 스크립트를 윈도우에서 실행할 수 있습니다. 원래 이 SDK는 윈도우에서 불러오는 것부터 실패합니다. `코드` 탭 맨 아래의 공식 예제 5개는 한 글자도 고치지 않은 원본입니다.
+G1 scripts written with the [official Python SDK of Unitree](https://github.com/unitreerobotics/unitree_sdk2_python) run on Windows here. On its own, that SDK cannot even be imported on Windows. The 5 official examples at the end of the list in the `Code` tab are the originals without any change.
 
-| 되는 것 | 아직 안 되는 것 |
+| Works | Does not work yet |
 |---|---|
-| `LocoClient` 걷기, 멈추기, 손 흔들기, 악수, 힘 빼기 | 앉기, 쪼그려 앉기, 몸 높이 바꾸기 |
-| `G1ArmActionClient` 동작 15개 중 8개와 팔 내리기 | 키스, 하트, 엑스레이, 거절 |
-| `rt/arm_sdk`로 팔과 허리 직접 움직이기 | 손가락, SDK의 카메라와 라이다 |
-| `rt/lowstate` 읽기, `rt/lowcmd`로 모터 29개를 500 Hz로 제어 | 발목의 AB 모드 (PR 모드처럼 움직입니다) |
-| `AudioClient` 말(말풍선으로), 머리 색 | 실제 소리, 음성 인식 |
-| `MotionSwitcherClient` | ROS 2와 C++ SDK 연결 |
+| `LocoClient`: walk, stop, wave, shake hands, relax | Sit, squat, change the height of the body |
+| `G1ArmActionClient`: 8 of 15 actions, and lowering the arms | Kisses, hearts, x-ray, refuse |
+| `rt/arm_sdk`: moving the arms and the waist directly | Fingers, camera and lidar of the SDK |
+| Reading `rt/lowstate`, controlling 29 motors at 500 Hz with `rt/lowcmd` | AB mode of the ankles (it moves as in PR mode) |
+| `AudioClient`: speech (as a speech bubble), colour of the head | Real sound, speech recognition |
+| `MotionSwitcherClient` | ROS 2 and the C++ SDK |
 
-`rt/lowcmd`를 쓰려고 균형 제어를 끄면, 넘어지지 않게 로봇이 줄에 매달립니다. 직접 만든 균형 제어를 시험할 때는 `줄을 풀고 바닥에 내려놓기`를 누르세요.
+When a script turns the balance off to use `rt/lowcmd`, the robot hangs on a rope so that it cannot fall. To test a balance controller of your own, press `Lower it to the floor and free it`.
 
-## 시뮬레이션과 현실의 차이
+## How the simulation differs from reality
 
-시뮬레이션에서 되던 것이 실제 로봇에서 안 되는 문제를 **심투리얼 갭**(sim-to-real gap)이라고 합니다. 피지컬 AI에서 가장 어려운 문제 중 하나입니다. 이 프로그램은 배우기 쉽도록 현실을 많이 단순하게 만들었습니다. 여기서 익힐 수 있는 것은 피지컬 AI의 원리와 용어, 코드의 구조입니다. 실제 로봇에 쓰려면 센서 보정, 안전 장치, 실물 시험이 따로 필요합니다.
+Things that work in a simulation often fail on a real robot. This is called the **sim-to-real gap**, and it is one of the hardest problems of physical AI. This program simplifies reality a lot so that it is easy to learn with. What you can learn here are the principles and terms of physical AI and the structure of the code. A real robot also needs calibrated sensors, safety measures and tests on the machine itself.
 
-| | 이 프로그램 | 현실 |
+| | This program | Reality |
 |---|---|---|
-| 물건 인식 | 물건의 이름과 위치를 시뮬레이터가 정답으로 알려 줍니다 (예제 9만 픽셀에서 직접 찾습니다) | AI가 카메라 영상에서 찾아야 하고, 틀리거나 놓칠 수 있습니다 |
-| 센서 | 노이즈와 지연을 넣지 않았고, 라이다는 바닥 위 20 cm 높이만 잽니다 | 노이즈, 지연, 빛 반사, 가려짐이 있습니다 |
-| 바닥과 물건 | 완전히 평평하고 단단한 바닥, 단순한 모양의 물건 | 턱, 미끄러운 곳, 휘거나 찌그러지는 물건, 갑자기 움직이는 사람이 있습니다 |
-| 로봇의 몸 | 모터의 발열, 배터리, 부품의 마모와 유격을 계산하지 않습니다 | 같은 명령에도 몸 상태에 따라 다르게 움직입니다 |
-| 걷기와 동작 | 유니트리가 공개한 강화학습 정책에 속도 보정을 더했고, 제스처는 새로 만들었습니다 | 실제 제품의 제어 프로그램과 다릅니다 |
-| 넘어졌을 때 | 버튼 하나로 바로 세웁니다. 로봇이 스스로 일어나는 것이 아닙니다 | 로봇이 망가지고, 약 35 kg인 몸에 사람이 다칠 수 있습니다 |
+| Recognising things | The simulator itself gives the correct names and places of things (only lesson 9 finds them in the pixels) | An AI has to find them in camera pictures, and it can be wrong or miss some |
+| Sensors | No noise and no delay. The lidar only measures at a height of 20 cm above the floor | There are noise, delay, reflections and hidden things |
+| Floor and things | A perfectly flat and hard floor, things with simple shapes | There are steps, slippery places, things that bend or dent, and people who move suddenly |
+| Body of the robot | Heat of the motors, battery, wear and play of the parts are not computed | The same command gives different movements depending on the state of the body |
+| Walking and gestures | A reinforcement learning policy published by Unitree with a speed correction, and newly made gestures | The software of the real product is different |
+| After a fall | A button puts it back on its feet. The robot does not get up by itself | The robot breaks, and a body of about 35 kg can injure people |
 
-**실제 로봇에 써 보고 싶다면**
+**If you want to try it on a real robot**
 
-- 여기서 만든 코드나 학습한 AI는 실제 로봇에서는 제대로 동작하지 않을 수 있습니다. 공식 SDK로 쓴 코드는 실제 G1에도 같은 명령을 보내므로, 먼저 내용을 확인해 주세요.
-- 제조사의 설명서와 안전 수칙을 먼저 살펴보고, 비상 정지 수단과 넓은 공간을 준비한 뒤 느린 속도부터 시험하는 것이 좋습니다.
-- 이 프로그램은 [MIT 라이선스](LICENSE)에 따라 보증 없이 제공하며, 실제 로봇에서의 안전이나 성능은 보장하지 않습니다.
+- Code from here and an AI trained here may not work properly on a real robot. Code for the official SDK sends the same commands to a real G1, so please check it first.
+- It is best to read the manual and the safety rules of the manufacturer first, to have an emergency stop and enough free space, and to start slowly.
+- This program comes without warranty under the [MIT License](LICENSE), and it does not guarantee safety or performance on a real robot.
 
-## 외부 통신 없음
+## No connection to the outside
 
-- 창과 스크립트는 `127.0.0.1`, 즉 이 PC 안에서만 서로 통신합니다. 그래서 방화벽 창도 뜨지 않고, 같은 네트워크에 실제 로봇이 있어도 명령이 가지 않습니다.
-- 파이썬 소켓이 다른 주소로 연결하거나 바깥에 포트를 열려고 하면 오류를 내고 막습니다. 직접 쓴 스크립트에도 똑같이 적용됩니다. 스크립트가 일부러 `curl` 같은 다른 프로그램을 실행하는 것까지 막지는 않습니다.
-- 업데이트 확인, 사용 기록 수집, 다운로드 기능이 없습니다. ONNX Runtime의 원격 측정도 꺼 두었습니다.
-- 맵의 그래픽도 모두 코드로 그립니다. 내려받는 이미지나 3D 모델이 없습니다.
+- The window and the scripts only talk to each other through `127.0.0.1`, inside this PC. That is why no firewall message appears, and why no command reaches a real robot in the same network.
+- If a Python socket tries to connect to another address or to open a port to the outside, it is refused with an error. This also applies to your own scripts. It does not stop a script that deliberately starts another program such as `curl`.
+- There are no update checks, no usage statistics and no downloads. The telemetry of ONNX Runtime is turned off.
+- The graphics of the maps are drawn by code. No pictures or 3D models are downloaded.
 
-## 문제가 생겼을 때
+## If something goes wrong
 
-| 증상 | 해결 |
+| Problem | Solution |
 |---|---|
-| Visual C++ 재배포 가능 패키지가 없다고 나옴 | 갓 설치한 윈도우에서 생길 수 있습니다. 마이크로소프트 홈페이지에서 x64용을 설치하세요 |
-| `이미 켜져 있어요`라고 나옴 | 창이 이미 열려 있습니다. 작업 표시줄을 확인하세요 |
-| 그래픽이 단순해 보임 | 그래픽카드나 드라이버가 OpenGL 4.1을 지원하지 않아 자동 전환된 것입니다. 기능은 모두 같습니다 |
-| 화면이 흐릿함 | 그래픽카드가 느리면 화면 크기를 자동으로 줄입니다. 창을 작게 하면 나아집니다 |
-| 스크립트가 로봇을 못 찾음 | 시뮬레이터를 먼저 켜고 실행하세요 |
-| AI가 자꾸 실패함 | 데모를 세 개 이상 녹화했는지 확인하고, 더 녹화한 뒤 다시 학습하세요 |
+| It says that the Visual C++ Redistributable is missing | This can happen on a fresh Windows. Install the x64 version from the website of Microsoft |
+| It says `It is already running` | The window is already open. Look at the taskbar |
+| The graphics look simple | The graphics card or its driver does not support OpenGL 4.1, so the program switched on its own. All functions are the same |
+| The picture is blurred | On a slow graphics card the program draws smaller pictures. A smaller window helps |
+| A script does not find the robot | Start the simulator first |
+| The AI keeps failing | Check that you recorded at least three demos, record some more and train again |
 
-## 라이선스
+## License
 
-이 프로젝트의 코드는 [MIT 라이선스](LICENSE)입니다. 저작권 표시와 라이선스 문구를 남기면 누구나 자유롭게 쓰고, 고치고, 나눠 줄 수 있습니다. 함께 들어 있는 부품은 각자의 라이선스를 따릅니다.
+The code of this project is under the [MIT License](LICENSE). Everybody may use, change and share it as long as the copyright notice and the license text stay with it. The parts that come with it have licenses of their own.
 
-| 부분 | 만든 곳 | 라이선스 |
+| Part | Made by | License |
 |---|---|---|
-| 로봇 모델, 공식 예제, 파이썬 SDK | Unitree Robotics | BSD-3-Clause |
-| 걷기 정책 | Unitree Robotics | Apache-2.0 |
-| MuJoCo | Google DeepMind | Apache-2.0 |
-| ONNX Runtime | Microsoft | MIT |
-| Qt for Python | The Qt Company | LGPL-3.0 |
-| Eclipse Cyclone DDS | Eclipse Foundation | EPL-2.0 또는 BSD-3-Clause |
+| [Robot model](https://github.com/unitreerobotics/unitree_mujoco), [Python SDK and its official examples](https://github.com/unitreerobotics/unitree_sdk2_python) | Unitree Robotics | BSD-3-Clause |
+| [Walking policy](https://github.com/unitreerobotics/unitree_rl_lab) | Unitree Robotics | Apache-2.0 |
+| [MuJoCo](https://github.com/google-deepmind/mujoco) | Google DeepMind | Apache-2.0 |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Microsoft | MIT |
+| [Qt for Python](https://doc.qt.io/qtforpython-6/) | The Qt Company | LGPL-3.0 |
+| [Eclipse Cyclone DDS](https://github.com/eclipse-cyclonedds/cyclonedds-python) | Eclipse Foundation | EPL-2.0 or BSD-3-Clause |
 
-전체 목록과 원문 위치, Qt 소스 코드를 받는 곳은 [licenses](licenses/README.md)에 있습니다. `files` 폴더의 유니트리 파일은 고치지 않은 원본이고, 출처는 [files/README.md](files/README.md)에 있습니다. G1과 Unitree는 유니트리의 제품명과 상표입니다.
+The full list, the license texts and the place to get the source code of Qt are in [licenses](licenses/README.md). The files of Unitree in the folder `files` are unchanged originals, see [files/README.md](files/README.md) for where they come from. G1 and Unitree are a product name and a trademark of Unitree.
 
-## 개발자용
+## For developers
 
-소스만 받았다면 `runtime` 폴더를 한 번 만들어야 합니다. [uv](https://docs.astral.sh/uv/)가 필요하고, `-Online`을 붙인 이때만 파이썬과 패키지를 내려받습니다.
+If you only have the source, make the folder `runtime` once. This needs [uv](https://docs.astral.sh/uv/), and only this step with `-Online` downloads Python and the packages.
 
 ```powershell
-.\build.ps1 -Online     # 처음 한 번
-.\build.ps1             # 이미 받은 부품으로 다시, 인터넷 없이
-.\build.ps1 -Zip        # 배포용 ZIP까지
-.\build.ps1 -Rust       # fast 폴더를 고쳤을 때만. Rust가 필요합니다
+.\build.ps1 -Online     # once at the beginning
+.\build.ps1             # again from the downloaded parts, without the internet
+.\build.ps1 -Zip        # and the ZIP for a release
+.\build.ps1 -Rust       # only after changes in the folder fast, needs Rust
 
 runtime\python.exe -m unittest discover tests
 ```
 
-| 파일 | 하는 일 |
+| File | What it does |
 |---|---|
-| `robots/robot.py` | 몸: MuJoCo 모델, 모터, 센서 |
-| `robots/walker.py` | `unitree_rl_lab` 형식의 걷기 정책 실행 |
-| `robots/brain.py` | 두뇌: 균형, 걷기, 제스처, 미션, 스크립트에 응답하기 |
-| `robots/gestures.py` | 제스처 모음. 여기에 한 줄 더하면 버튼도 생깁니다 |
-| `robots/maps.py` | 맵과 미션. 새 맵은 `Map`을 물려받아 만듭니다 |
-| `robots/things.py`, `robots/looks.py` | 가구, 랙, 지게차, 골대의 모양과 재질 |
-| `robots/artist.py` | 렌더러. 안 되는 PC에서는 단순한 렌더러로 바꿉니다 |
-| `robots/eyes.py`, `robots/learner.py` | 헤드 카메라와 라이다, 모방 학습 |
-| `robots/simple.py` | `G1()` 명령 |
-| `robots/window.py`, `robots/lab.py` | 창, AI 탭 |
-| `robots/texts.py`, `lessons` | 세 언어의 문구와 예제 |
-| `robots/link.py`, `robots/message.py` | PC 안의 통신과 메시지 |
-| `robots/autoload.py`, `robots/sdk` | 외부 통신 막기, 공식 SDK를 윈도우에서 실행하기 |
-| `fast` | 오래 걸리는 두 가지, 재질 그리기와 신경망 학습을 하는 Rust 코드. 외부 라이브러리를 쓰지 않습니다 |
+| `robots/robot.py` | The body: MuJoCo model, motors, sensors |
+| `robots/walker.py` | Runs a walking policy in the format of `unitree_rl_lab` |
+| `robots/brain.py` | The brain: balance, walking, gestures, missions, answers to scripts |
+| `robots/gestures.py` | The gestures. One more line here gives one more button |
+| `robots/maps.py` | Maps and missions. A new map is a subclass of `Map` |
+| `robots/things.py`, `robots/looks.py` | Shapes and surfaces of furniture, racks, forklift and goal |
+| `robots/artist.py` | The renderer, and the simpler one for PCs that cannot run it |
+| `robots/eyes.py`, `robots/learner.py` | Head camera and lidar, imitation learning |
+| `robots/simple.py` | The commands of `G1()` |
+| `robots/window.py`, `robots/lab.py` | The window, the AI tab |
+| `robots/texts.py`, `lessons` | Texts and lessons in three languages |
+| `robots/link.py`, `robots/message.py` | Communication inside the PC and its messages |
+| `robots/autoload.py`, `robots/sdk` | Refuse connections to the outside, run the official SDK on Windows |
+| `fast` | Rust code for the two slow parts, drawing surfaces and training the networks. It uses no other libraries |
