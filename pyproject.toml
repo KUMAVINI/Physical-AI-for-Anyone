@@ -1,7 +1,7 @@
 [project]
-name = "hello-g1"
-version = "0.1.0"
-description = "Meet the Unitree G1 in a simulation that runs entirely on your own Windows PC"
+name = "Physical-AI-Simulator"
+version = "0.2.0"
+description = "Physical AI for everyone to try and learn, with a simulated robot that runs entirely on your own Windows PC"
 requires-python = "==3.12.*"
 dependencies = [
     "cyclonedds==11.1.1",

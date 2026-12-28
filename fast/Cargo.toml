@@ -1,0 +1,16 @@
+# The two slow parts: drawing the surfaces of the maps and training the neural network.
+# There are no dependencies, so it can be built without the internet: see build.ps1.
+[package]
+name = "fast"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
