@@ -68,7 +68,7 @@ class Hub(threading.Thread):
                 return
             kind = data[:1]
             topic, _, message = data[1:].partition(b"\0")
-            topic = topic.decode()
+            topic = topic.decode(errors="replace")      # some other program may send anything
             if kind == SEND:
                 self.traffic[topic] = self.traffic.get(topic, 0) + 1
                 if action := self.on.get(topic):

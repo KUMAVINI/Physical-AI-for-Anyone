@@ -360,6 +360,9 @@ class Brain(threading.Thread):
                 self.missing("앉기" if wanted == 3 else f"FSM {wanted}")
         elif number == 7105:
             self.upright(7301)
+            if self.study == "try" and any(values["velocity"]):         # only one of them can lead the robot
+                self.teach()
+                self.note(tr("스크립트가 로봇을 움직여서 AI 자동 실행을 멈췄어요."))
             self.move(*values["velocity"], values.get("duration", 1.))
         elif number == 7106:
             self.upright(7301)

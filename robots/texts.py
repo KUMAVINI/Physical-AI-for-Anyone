@@ -104,6 +104,11 @@ TEXTS = {
     "끝": ("done", "结束"),
     "{}번째 줄에서 오류가 났어요. 바로 위의 마지막 줄이 이유입니다.": (
         "Error in line {}. The last line above says why.", "第 {} 行出错了，上面最后一行就是原因。"),
+    "이 폴더에는 저장할 수 없어요. 프로그램 폴더를 다른 곳으로 옮겨 주세요. 고친 코드는 프로그램을 끄면 사라집니다.": (
+        "Nothing can be saved in this folder. Please move the folder of the program elsewhere. Your changes are gone once you close it.",
+        "无法保存到此文件夹，请把程序文件夹移到其他位置。关闭程序后，修改过的代码会消失。"),
+    "폴더에서 지워진 스크립트라 목록에서 뺐어요.": (
+        "This script was deleted in the folder, so it is no longer in the list.", "该脚本已在文件夹中删除，因此已从列表中移除。"),
 
     # AI
     "헤드 카메라": ("Head camera", "头部摄像头"),
@@ -156,6 +161,8 @@ TEXTS = {
     "데모를 파일로 저장하지 못했어요. 지금은 쓸 수 있지만 프로그램을 끄면 사라집니다.": (
         "The demo could not be saved to a file. It works for now, but it is gone once you close the program.",
         "演示无法保存到文件。现在可以使用，但关闭程序后就会消失。"),
+    "스크립트가 로봇을 움직여서 AI 자동 실행을 멈췄어요.": (
+        "A script moves the robot now, so the AI was stopped.", "脚本开始移动机器人，已停止 AI 自动运行。"),
     "저장된 데모 파일이 깨져서 읽지 못했어요. 이 맵의 데모는 새로 녹화해야 합니다.": (
         "The saved demos of this map could not be read because the file is damaged. Please record new ones.",
         "保存的演示文件已损坏，无法读取。请重新录制这个地图的演示。"),

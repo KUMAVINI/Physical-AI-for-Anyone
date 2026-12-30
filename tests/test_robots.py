@@ -82,6 +82,16 @@ class Local(unittest.TestCase):
         self.assertTrue(places)
         self.assertEqual([place for place in places if not place.startswith("127.0.0.1:")], [])
 
+    def test_messages_of_other_programs_do_no_harm(self):
+        hub = Hub(number := free())
+        hub.start()
+        with port() as sock:
+            sock.settimeout(3)
+            for message in (b"", b"\x16\x03\x01\xff\xff", b"=\xff\xfe\0x", b"+\xff", b"?rt/lowcmd\0"):
+                sock.sendto(message, ("127.0.0.1", number))
+            self.assertEqual(sock.recv(64), b"0")           # the last one is a question, and it is still answered
+        hub.close()
+
 
 class Messages(unittest.TestCase):
     def test_the_fast_checksum_is_the_official_one(self):
@@ -315,6 +325,14 @@ class Maps(unittest.TestCase):
         self.wait(1)
         self.assertEqual((self.brain.mode, self.brain.right, self.brain.tries), (SOFT, 1, 1))
 
+    def test_a_script_takes_over_from_the_ai(self):
+        self.brain.enter("depot")
+        for velocity, study in (([0, 0, 0], "try"), ([0, 0, .5], "")):      # every script stops the robot at its end
+            self.brain.teach("try")
+            self.brain.sport(7105, {"velocity": velocity})
+            self.assertEqual(self.brain.study, study)
+        self.assertIn("AI 자동 실행을 멈췄어요", self.brain.notes.pop())
+
     def test_the_map_chosen_last_is_the_one(self):
         first = threading.Thread(target=self.brain.enter, args=("depot",))
         first.start()
@@ -378,10 +396,22 @@ class Scripts(unittest.TestCase):
             if brain.speech and brain.now > brain.shoved + 3:       # like a person: once it asks for it, and then again
                 brain.push(1, 0, 130)
 
+        began, walked, folder = [], [], Path(tempfile.mkdtemp())
+
+        def pause(brain):       # while the script looks for the robot, and again in the middle of its way
+            now = time.monotonic()
+            began.append(now)
+            if brain.robot.data.qpos[0] > .2:
+                walked.append(now)
+            brain.paused = now - began[0] < 7 or bool(walked) and now - walked[0] < 13
+
+        (folder / "ko").mkdir()
+        (folder / "ko" / "pause.py").write_text("from robots import G1\nrobot = G1()\nrobot.walk(1)\n", encoding="utf-8")
         results, official = {}, FILES / "official"
         jobs = [dict(path=HOME / "lessons" / f"{name}.py", seconds=55) for name in (
             "en/1_hello", "ko/2_walk", "zh/4_dance", "ko/5_official_sdk", "en/6_motors", "zh/7_soccer", "en/8_depot")]
-        jobs += [dict(path=HOME / "lessons/ko/3_feel.py", seconds=20, act=push, enough="기울었습니다"),
+        jobs += [dict(path=folder / "ko" / "pause.py", seconds=55, act=pause),
+                 dict(path=HOME / "lessons/ko/3_feel.py", seconds=20, act=push, enough="기울었습니다"),
                  dict(path=official / "g1_low_level_example.py", seconds=13, keys="\n"),
                  dict(path=official / "g1_arm7_sdk_dds_example.py", seconds=30, keys="\n")]
         threads = [threading.Thread(target=self.play, kwargs=job | {"results": results}) for job in jobs]
@@ -389,7 +419,10 @@ class Scripts(unittest.TestCase):
             thread.start()
         for thread in threads:
             thread.join()
+        shutil.rmtree(folder)
         self.assertEqual(len(results), len(jobs))
+        self.assertAlmostEqual(results["pause"][4][0], 1, delta=.15)
+        self.assertEqual(results["pause"][0], 0, results["pause"][1])
         for name, (code, said, seen, moved, place, traffic, bumps) in results.items():
             with self.subTest(name=name):
                 self.assertNotIn("Traceback", said)
@@ -462,6 +495,50 @@ class Screen(unittest.TestCase):
             app.sendEvent(editor, QKeyEvent(QEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier))
             self.assertEqual(editor.toPlainText(), wanted)
         scripts.reset.click()
+
+        def script(name, text):
+            path = folder / "my" / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            scripts.load(path)
+            return path
+
+        hello, stopped = HOME / "lessons/ko/1_hello.py", scripts.process.ProcessState.NotRunning
+        script("loop.py", "while True:\n    print('가나다')\n")        # it prints much faster than anything could be shown
+        scripts.toggle()
+        wait(lambda: "가나다" in scripts.out.toPlainText())
+        gaps, last = [], time.monotonic()
+        while sum(gaps) < 3:
+            app.processEvents()
+            gaps.append(time.monotonic() - last)
+            last += gaps[-1]
+        self.assertLess(max(gaps), 1)
+        scripts.toggle()
+        wait(lambda: scripts.process.state() == stopped, 3)
+        script("late.py", "import time\ntime.sleep(1)\n1 / 0\n")
+        scripts.toggle()
+        scripts.load(hello)                         # meanwhile somebody reads a lesson, where nothing is wrong
+        wait(lambda: "3번째 줄" in scripts.out.toPlainText())
+        self.assertEqual(editor.extraSelections(), [])
+        gone = script("gone.py", "print(1)\n")
+        scripts.load(hello)
+        gone.unlink()
+        scripts.load(gone)
+        self.assertEqual((scripts.path, scripts.choice.findData(str(gone)), gone.exists()), (hello, -1, False))
+        script("gone.py", "print(1)\n").unlink()
+        scripts.load(hello)
+        self.assertFalse(gone.exists())
+        (folder / "file").write_text("")
+        window.Scripts.MINE = folder / "file" / "my"        # nothing can be saved there
+        editor.setPlainText("print('changed')\n1 / 0\n")
+        scripts.toggle()
+        wait(lambda: "2번째 줄" in scripts.out.toPlainText())
+        scripts.load(HOME / "lessons/ko/2_walk.py")
+        scripts.load(hello)
+        self.assertIn("changed", editor.toPlainText())
+        scripts.reset.click()
+        self.assertFalse(scripts.unsaved)
+        window.Scripts.MINE = folder / "my"
         for name, title, tab, state in (("en", "1. Say hello", "Control", "Standing"), ("zh", "1. 打招呼", "操控", "站立"),
                                         ("ko", "1. 인사하기", "조종", "서 있음")):
             with self.subTest(language=name):

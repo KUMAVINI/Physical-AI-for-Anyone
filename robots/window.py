@@ -1,7 +1,10 @@
 """The window: the robot in its room on the left, buttons and scripts on the right."""
+import codecs
+import io
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -371,11 +374,14 @@ class Editor(QPlainTextEdit):
 class Scripts(QWidget):
     """Lessons, own scripts and the examples of Unitree. Whatever is changed goes to the folder `my`."""
     MINE = HOME / "my"
+    MOST = 40000            # letters of the output that are kept
+    unsaved = {}            # path: code that could not be saved
     NEW = '"""내 코드"""\nfrom robots import G1\n\nrobot = G1()\nrobot.say("안녕!")\nrobot.walk(1)\n'
 
     def __init__(self, brain, path=None):
         super().__init__(objectName="page")
-        self.brain, self.path, self.stopped = brain, None, False
+        self.brain, self.path, self.stopped, self.ran = brain, None, False, (None, None)
+        self.fresh, self.letters = bytearray(), None        # output that is not shown yet, and what makes letters of it
         self.choice = Picker()
         self.editor, self.out = Editor(), QPlainTextEdit(readOnly=True, maximumBlockCount=2000)
         self.start = QPushButton(tr("▶  실행  (F5)"), objectName="main", clicked=self.toggle)
@@ -396,10 +402,11 @@ class Scripts(QWidget):
         self.process = QProcess(self, readyReadStandardOutput=self.read, finished=self.finished)
         self.process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         self.watcher = QFileSystemWatcher(self, fileChanged=self.changed)
-        QShortcut(QKeySequence("F5"), self, self.toggle, context=Qt.ShortcutContext.ApplicationShortcut)
+        QTimer(self, interval=100, timeout=lambda: self.fresh and self.tell()).start()
+        QShortcut(QKeySequence("F5"), self, self.toggle, context=Qt.ShortcutContext.ApplicationShortcut, autoRepeat=False)
         self.fill()
         self.choice.activated.connect(lambda: self.load(Path(self.choice.currentData())))
-        self.load(path or Path(self.choice.itemData(0)))
+        self.load(path if path and path.exists() else Path(self.choice.itemData(0)))
         self.choice.setCurrentIndex(self.choice.findData(str(self.path)))
 
     def fill(self, selected=None):
@@ -430,17 +437,23 @@ class Scripts(QWidget):
 
     def load(self, path):
         if self.path:
-            self.save()
+            if self.file.exists():
+                self.save()
+            if not (self.file.exists() and path.exists()):          # one of them was deleted in the folder meanwhile
+                self.fill()
+                if not path.exists():
+                    self.brain.note(tr("폴더에서 지워진 스크립트라 목록에서 뺐어요."))
+                    path = self.path if self.path.exists() else Path(self.choice.itemData(0))
             self.choice.setCurrentIndex(self.choice.findData(str(path)))
         self.path = path
-        self.editor.setPlainText(self.file.read_text(encoding="utf-8", errors="replace"))
+        self.editor.setPlainText(self.unsaved[path] if path in self.unsaved else self.file.read_text(encoding="utf-8", errors="replace"))
         self.watch()
 
     def watch(self):
         if self.watcher.files():
             self.watcher.removePaths(self.watcher.files())
         self.watcher.addPath(str(self.file))
-        self.reset.setEnabled(self.file != self.path)
+        self.reset.setEnabled(self.file != self.path or self.own != self.path and self.path in self.unsaved)
 
     def changed(self):
         """Another editor has saved the file. Some replace it, so it has to be watched again."""
@@ -455,20 +468,30 @@ class Scripts(QWidget):
 
     def save(self):
         text, own = self.editor.toPlainText(), self.own
-        if own != self.path and text == self.path.read_text(encoding="utf-8", errors="replace"):
-            own.unlink(missing_ok=True)         # the copy is no longer different
-        elif not self.file.exists() or text != self.file.read_text(encoding="utf-8", errors="replace"):
-            own.parent.mkdir(parents=True, exist_ok=True)
-            own.write_text(text, encoding="utf-8")
+        self.unsaved.pop(self.path, None)
+        try:
+            if own != self.path and text == self.path.read_text(encoding="utf-8", errors="replace"):
+                own.unlink(missing_ok=True)         # the copy is no longer different
+            elif not self.file.exists() or text != self.file.read_text(encoding="utf-8", errors="replace"):
+                own.parent.mkdir(parents=True, exist_ok=True)
+                own.write_text(text, encoding="utf-8")
+        except OSError:
+            self.unsaved[self.path] = text
+            self.refused()
         self.watch()
+
+    def refused(self):
+        self.brain.note(tr("이 폴더에는 저장할 수 없어요. 프로그램 폴더를 다른 곳으로 옮겨 주세요. 고친 코드는 프로그램을 끄면 사라집니다."))
 
     def create(self):
         number = 1
         while (path := self.MINE / f"script{number}.py").exists():
             number += 1
-        self.MINE.mkdir(exist_ok=True)
-        path.write_text(tr(self.NEW), encoding="utf-8")
-        self.save()
+        try:
+            self.MINE.mkdir(exist_ok=True)
+            path.write_text(tr(self.NEW), encoding="utf-8")
+        except OSError:
+            return self.refused()
         self.fill(path)
         self.load(path)
         self.editor.setFocus()
@@ -479,7 +502,8 @@ class Scripts(QWidget):
         self.save()
 
     def show_folder(self):
-        self.save()
+        if self.file.exists():
+            self.save()
         os.startfile(self.file.parent)
 
     # Running
@@ -491,6 +515,13 @@ class Scripts(QWidget):
         self.save()
         self.editor.mark(0)
         self.out.clear()
+        self.fresh.clear()
+        self.letters = io.IncrementalNewlineDecoder(codecs.getincrementaldecoder("utf-8")("replace"), True)
+        self.ran = self.path, self.file
+        if self.path in self.unsaved:
+            self.spare = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+            self.ran = self.path, Path(self.spare.name) / self.path.name
+            self.ran[1].write_text(self.unsaved[self.path], encoding="utf-8")
         if self.brain.mode != STANDS:
             self.brain.get_up()
         self.window().pause.setChecked(False)
@@ -500,9 +531,9 @@ class Scripts(QWidget):
                             ("PYTHONDONTWRITEBYTECODE", "1"), ("ROBOTS_LANGUAGE", language.now)):
             surroundings.insert(name, value)
         self.process.setProcessEnvironment(surroundings)
-        self.process.setWorkingDirectory(str(self.file.parent))
+        self.process.setWorkingDirectory(str(self.ran[1].parent))
         # The examples of Unitree want the name of a network. It does not matter here.
-        self.process.start(str(Path(sys.executable).with_name("python.exe")), [str(self.file), "sim"])
+        self.process.start(str(Path(sys.executable).with_name("python.exe")), [str(self.ran[1]), "sim"])
         self.running(True)
 
     def running(self, on):
@@ -511,13 +542,24 @@ class Scripts(QWidget):
         self.start.style().polish(self.start)
         self.entry.setVisible(on)
 
-    def tell(self, text):
+    def tell(self, text=""):
+        """Shows the new output of the script, and this text behind it."""
+        if self.fresh:
+            text = self.letters.decode(bytes(self.fresh)) + text
+            self.fresh.clear()
         self.out.moveCursor(QTextCursor.MoveOperation.End)
-        self.out.insertPlainText(text)
+        self.out.insertPlainText(text[-self.MOST:])
+        if (more := self.out.document().characterCount() - self.MOST) > 0:
+            cursor = QTextCursor(self.out.document())
+            cursor.setPosition(more, QTextCursor.MoveMode.KeepAnchor)
+            cursor.removeSelectedText()
         self.out.ensureCursorVisible()
 
     def read(self):
-        self.tell(bytes(self.process.readAllStandardOutput()).decode("utf-8", "replace").replace("\r\n", "\n"))
+        """Only takes it. A loop can print much faster than the window could show, so tell() comes 10 times a second."""
+        self.fresh += self.process.readAllStandardOutput().data()
+        if len(self.fresh) > 16 * self.MOST:
+            del self.fresh[:-4 * self.MOST]
 
     def answer(self):
         self.process.write((self.entry.text() + "\n").encode())
@@ -527,17 +569,21 @@ class Scripts(QWidget):
     def finished(self, code):
         self.running(False)
         self.brain.calm()
-        lines = re.findall(rf'File "{re.escape(str(self.file))}", line (\d+)', self.out.toPlainText())
+        self.tell()
+        path, file = self.ran
+        lines = re.findall(rf'File "{re.escape(str(file))}", line (\d+)', self.out.toPlainText())
         if self.stopped:
             self.tell(f"\n— {tr('멈췄어요')} —\n")
         elif code and lines:
             self.tell(f"\n— {tr('{}번째 줄에서 오류가 났어요. 바로 위의 마지막 줄이 이유입니다.', lines[-1])} —\n")
-            self.editor.mark(int(lines[-1]))
+            if path == self.path:           # otherwise another script is open by now
+                self.editor.mark(int(lines[-1]))
         else:
             self.tell(f"\n— {tr('끝')} —\n")
 
     def end(self):
-        self.save()
+        if self.file.exists():
+            self.save()
         self.process.kill()
         self.process.waitForFinished(1000)
 

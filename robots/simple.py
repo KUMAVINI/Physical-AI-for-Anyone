@@ -44,7 +44,7 @@ class G1:
     def __init__(self):
         ChannelFactoryInitialize(0)
         self._state = self._place = None
-        self._heading, self._goal = 0., None
+        self._heading, self._goal, self._seen = 0., None, 0
         self._legs, self._voice, self._simulator = LocoClient(), AudioClient(), Simulator()
         for client in (self._legs, self._voice, self._simulator):
             client.SetTimeout(3.)
@@ -56,7 +56,7 @@ class G1:
         self._arms = self._camera = None
         end = time.monotonic() + 3
         while not (self._state and self._place):
-            if time.monotonic() > end:
+            if time.monotonic() > end and self._simulator._Call(23, "{}")[0]:       # it only waits if the simulation pauses
                 raise SystemExit(tr("로봇을 찾지 못했어요. start.bat으로 시뮬레이터를 먼저 켜세요."))
             time.sleep(.02)
         atexit.register(self.stop)
@@ -68,6 +68,11 @@ class G1:
 
     def _feel(self, state):
         self._state = state
+
+    def _before(self, end):
+        """Is it before this moment of the simulation? Its clock stands still during a pause, or because the window is closed."""
+        last, self._seen = self._seen, self._state.tick
+        return self._seen < end and (self._seen != last or not self._simulator._Call(23, "{}")[0])
 
     # Walking
 
@@ -91,8 +96,8 @@ class G1:
         way = radians(heading)
         x, y = x + ahead * cos(way) - left * sin(way), y + ahead * sin(way) + left * cos(way)
         heading += turn
-        self._goal, end = (x, y, heading), time.monotonic() + 5 + 3 * hypot(ahead, left) / speed + abs(turn) / 10
-        while time.monotonic() < end and not self.fallen:
+        self._goal, end = (x, y, heading), self._state.tick + 1000 * (5 + 3 * hypot(ahead, left) / speed + abs(turn) / 10)
+        while self._before(end) and not self.fallen:
             way, turned = radians(self.heading), heading - self.heading
             dx, dy = x - self.position[0], y - self.position[1]
             left_over = hypot(dx, dy)
@@ -292,6 +297,9 @@ class G1:
         self._simulator.ask(12)
         self.wait(.3)
 
-    @staticmethod
-    def wait(seconds):
+    def wait(self, seconds):
+        """몇 초 기다립니다. 시뮬레이션을 일시 정지한 동안은 세지 않습니다. | Waits. A pause of the simulation does not count."""
+        end = self._state.tick + 1000 * seconds
         time.sleep(seconds)
+        while self._before(end - 100):
+            time.sleep(.02)
