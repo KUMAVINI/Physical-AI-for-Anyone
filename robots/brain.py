@@ -51,12 +51,19 @@ class Brain(threading.Thread):
         place = find(name)
         if not place:
             raise ValueError(name)
+        self.going = ticket = object()
         robot = self.robot if self.robot and self.robot.map is place else Robot(place)
         with self.lock:
+            if self.going is not ticket:            # meanwhile somebody has chosen yet another map
+                return
+            if robot is not self.robot:
+                self.face = robot.model.geom_rgba[robot.head].copy()
             self.robot, self.eyes, self.ghost = robot, Eyes(robot), mujoco.MjData(robot.model)
-            self.face = robot.model.geom_rgba[robot.head].copy()
+            self.light()
             if place.name not in self.learners:
-                self.learners[place.name] = Learner(self.folder / f"{place.name}.npz")
+                learner = self.learners[place.name] = Learner(self.folder / f"{place.name}.npz")
+                if learner.damaged:
+                    self.note(tr("저장된 데모 파일이 깨져서 읽지 못했어요. 이 맵의 데모는 새로 녹화해야 합니다."))
             self.learner = self.learners[place.name]
             self.teach()
             self.home()
@@ -144,7 +151,10 @@ class Brain(threading.Thread):
             self.reached = self.now
             self.say(tr(robot.map.praise) + (tr(" {}번 부딪혔어요.", self.bumps) if robot.map.gentle and self.bumps else ""))
             if self.study == "show":
-                self.learner.add(*self.record)
+                try:
+                    self.learner.add(*self.record)
+                except OSError:         # a full disk, or a folder where nothing can be saved
+                    self.note(tr("데모를 파일로 저장하지 못했어요. 지금은 쓸 수 있지만 프로그램을 끄면 사라집니다."))
             elif self.study:
                 self.tries, self.right = self.tries + 1, self.right + 1
         if not self.study:
@@ -182,7 +192,7 @@ class Brain(threading.Thread):
         if self.mode == STANDS and self.count % 10 == 0:
             if robot.fallen:
                 self.mode, self.fell = SOFT, self.now
-                self.tries += self.study == "try"
+                self.tries += self.study == "try" and not self.reached
                 self.note(tr("넘어졌어요. 새 위치에서 다시 시작합니다." if self.study else "넘어졌어요! '일으켜 세우기'를 누르세요."))
             else:
                 if self.count % 50 == 0:

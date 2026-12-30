@@ -2,6 +2,7 @@
 
 People call it imitation learning or behaviour cloning. The training itself is in fast/src/learn.rs.
 """
+from contextlib import suppress
 import numpy as np
 from robots import fast
 from robots.eyes import FAR
@@ -41,22 +42,32 @@ class Learner:
 
     def __init__(self, path=None):
         """With a path the demonstrations are still there the next time."""
-        self.path, self.lessons, self.layers = path, [], None
+        self.path, self.lessons, self.layers, self.damaged = path, [], None, False
         self.progress = np.zeros(3, np.float32)     # of the training: part done, first and last mistake
         if path and path.exists():
-            with np.load(path) as file:
-                self.lessons = [(file[f"seen{i}"], file[f"done{i}"]) for i in range(len(file.files) // 2)]
+            try:
+                with path.open("rb") as raw, np.load(raw) as file:          # closed in any case, otherwise it could not be moved
+                    self.lessons = [(file[f"seen{i}"], file[f"done{i}"]) for i in range(len(file.files) // 2)]
+            except Exception:           # whatever is wrong with the file, the map can still be used
+                self.damaged = True
+                with suppress(OSError):
+                    path.replace(path.with_suffix(".damaged"))
 
     def add(self, seen, done):
-        """One demonstration. Moments without a key are left out, otherwise it would learn to stand around."""
+        """One demonstration. Moments without a key are left out, otherwise it would learn to stand around.
+
+        It counts even if the file cannot be written, which raises an OSError.
+        """
         seen, done = np.array(seen, float), np.array(done, float) / SCALE
         busy = done.any(1)
         if busy.any():
             self.lessons.append((seen[busy], done[busy]))
             if self.path:
                 self.path.parent.mkdir(exist_ok=True)
-                np.savez(self.path, **{f"{name}{i}": part for i, lesson in enumerate(self.lessons)
-                                       for name, part in zip(("seen", "done"), lesson)})
+                new = self.path.with_suffix(".new.npz")         # so that a sudden end never leaves half a file
+                np.savez(new, **{f"{name}{i}": part for i, lesson in enumerate(self.lessons)
+                                 for name, part in zip(("seen", "done"), lesson)})
+                new.replace(self.path)
 
     def forget(self):
         self.lessons, self.layers = [], None

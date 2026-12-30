@@ -329,6 +329,8 @@ class Editor(QPlainTextEdit):
     def keyPressEvent(self, event):
         if event.key() == Qt.Key.Key_Tab and not self.textCursor().hasSelection():
             self.insertPlainText("    ")
+        elif event.key() in (Qt.Key.Key_Tab, Qt.Key.Key_Backtab):
+            self.indent(event.key() == Qt.Key.Key_Backtab)
         elif event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             line = self.textCursor().block().text()[:self.textCursor().positionInBlock()]
             space = line[:len(line) - len(line.lstrip())] + "    " * line.split("#")[0].rstrip().endswith(":")
@@ -336,6 +338,21 @@ class Editor(QPlainTextEdit):
             self.ensureCursorVisible()
         else:
             super().keyPressEvent(event)
+
+    def indent(self, back):
+        """Moves the selected lines one step to the right, or back to the left."""
+        cursor, find = self.textCursor(), self.document().findBlock
+        first, last = find(cursor.selectionStart()).blockNumber(), find(max(cursor.selectionStart(), cursor.selectionEnd() - 1)).blockNumber()
+        cursor.beginEditBlock()             # one Ctrl+Z takes back all of it
+        for number in range(first, last + 1):
+            line = QTextCursor(self.document().findBlockByNumber(number))
+            text = line.block().text()
+            if back:
+                for _ in range(min(4, len(text) - len(text.lstrip(" ")))):
+                    line.deleteChar()
+            elif text:
+                line.insertText("    ")
+        cursor.endEditBlock()
 
     def mark(self, number):
         """The line where a script failed."""

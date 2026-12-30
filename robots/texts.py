@@ -153,6 +153,12 @@ TEXTS = {
     # What the robot has to say
     " {}번 부딪혔어요.": (" Bumps: {}.", " 碰撞了 {} 次。"),
     "45초 안에 못 해서 새 위치에서 다시 시작합니다.": ("Not done within 45 seconds. It starts again from a new place.", "45 秒内没有完成，从新的位置重新开始。"),
+    "데모를 파일로 저장하지 못했어요. 지금은 쓸 수 있지만 프로그램을 끄면 사라집니다.": (
+        "The demo could not be saved to a file. It works for now, but it is gone once you close the program.",
+        "演示无法保存到文件。现在可以使用，但关闭程序后就会消失。"),
+    "저장된 데모 파일이 깨져서 읽지 못했어요. 이 맵의 데모는 새로 녹화해야 합니다.": (
+        "The saved demos of this map could not be read because the file is damaged. Please record new ones.",
+        "保存的演示文件已损坏，无法读取。请重新录制这个地图的演示。"),
     "넘어졌어요. 새 위치에서 다시 시작합니다.": ("It fell. It starts again from a new place.", "摔倒了，从新的位置重新开始。"),
     "넘어졌어요! '일으켜 세우기'를 누르세요.": ("It fell! Press 'Stand it up'.", "摔倒了！请按“扶起来”。"),
     "이제 스크립트가 모터를 직접 움직입니다. 넘어지지 않게 로봇을 줄에 매달았어요.": (

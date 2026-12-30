@@ -286,6 +286,45 @@ class Maps(unittest.TestCase):
         learner.forget()
         folder.rmdir()
 
+    def test_demos_that_cannot_be_read_or_saved(self):
+        folder = Path(tempfile.mkdtemp())
+        (folder / "field.npz").write_bytes(b"PK\3\4 half a file")
+        brain = Brain(Alone(), folder)
+        brain.enter("field")
+        self.assertEqual((brain.robot.map.name, brain.learner.path.name, brain.learner.lessons), ("field", "field.npz", []))
+        self.assertIn("깨져서", brain.notes.pop())
+        self.assertTrue((folder / "field.damaged").exists())
+        brain.learner.path = folder / "field.damaged" / "field.npz"     # not a folder, so nothing can be saved there
+        self.brain = brain
+        brain.teach("show")
+        brain.move(.5, 0, 0, 9)
+        self.wait(.5)
+        put(brain.robot, "ball", 6.3, .5, .11)
+        self.wait(.5)
+        self.assertEqual(len(brain.learner.lessons), 1)
+        self.assertIn("저장하지 못했어요", brain.notes.pop())
+        shutil.rmtree(folder)
+
+    def test_a_fall_after_the_goal_is_not_a_failure(self):
+        self.brain.enter("depot")
+        self.wait(.5)
+        self.brain.teach("try")
+        self.brain.robot.stand(*self.brain.robot.map.focus(self.brain.robot)[0])
+        self.wait(.5)
+        self.brain.push(1, 0, 900)
+        self.wait(1)
+        self.assertEqual((self.brain.mode, self.brain.right, self.brain.tries), (SOFT, 1, 1))
+
+    def test_the_map_chosen_last_is_the_one(self):
+        first = threading.Thread(target=self.brain.enter, args=("depot",))
+        first.start()
+        time.sleep(.05)                             # the warehouse takes much longer than that
+        self.brain.light(255, 0, 0)
+        self.brain.enter("studio")
+        first.join()
+        self.assertEqual(self.brain.robot.map.name, "studio")
+        self.assertLess(self.brain.robot.model.geom_rgba[self.brain.robot.head][0], .2)      # its head is dark again
+
     def test_both_renderers_draw_every_map(self):
         code = "from robots import artist, maps; from robots.robot import Robot; import mujoco, os, sys; a = getattr(artist, sys.argv[1])()\n" \
                "for m in maps.MAPS.values():\n r, c = Robot(m), mujoco.MjvCamera(); c.lookat[2] = .8\n c.azimuth, c.elevation, c.distance = m.view\n" \
@@ -372,7 +411,7 @@ class Scripts(unittest.TestCase):
 class Screen(unittest.TestCase):
     def test_the_window(self):
         from PySide6.QtCore import QEvent, Qt
-        from PySide6.QtGui import QMouseEvent
+        from PySide6.QtGui import QKeyEvent, QMouseEvent, QTextCursor
         from PySide6.QtWidgets import QApplication
         from robots import window
         from robots.artist import Choice
@@ -413,6 +452,16 @@ class Screen(unittest.TestCase):
         scripts.reset.click()                       # the lesson is back, and the copy is gone
         self.assertIn("robot.wave()", scripts.editor.toPlainText())
         self.assertFalse(copy.exists())
+        editor, text = scripts.editor, "if on:\nwalk()\n\nturn()\nstop()"
+        editor.setPlainText(text)
+        cursor = editor.textCursor()
+        cursor.setPosition(text.index("walk"))
+        cursor.setPosition(text.index("stop"), QTextCursor.MoveMode.KeepAnchor)     # up to the beginning of the last line
+        editor.setTextCursor(cursor)
+        for key, wanted in ((Qt.Key.Key_Tab, "if on:\n    walk()\n\n    turn()\nstop()"), (Qt.Key.Key_Backtab, text)):
+            app.sendEvent(editor, QKeyEvent(QEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier))
+            self.assertEqual(editor.toPlainText(), wanted)
+        scripts.reset.click()
         for name, title, tab, state in (("en", "1. Say hello", "Control", "Standing"), ("zh", "1. 打招呼", "操控", "站立"),
                                         ("ko", "1. 인사하기", "조종", "서 있음")):
             with self.subTest(language=name):
