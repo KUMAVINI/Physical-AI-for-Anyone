@@ -15,7 +15,7 @@ Physical AI for Anyone is a Windows simulator for the Unitree G1. Drive the robo
 
 For a packaged Windows x64 build, extract a [release ZIP](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) and run `start.bat`. The ZIP includes Python.
 
-This guide describes `main`. The original v0.2.0 package predates the new maps and themes. To try them now, download the source, install [uv](https://docs.astral.sh/uv/) and run these commands from the project folder.
+**v0.3.0** adds 3D LiDAR and theme switching. Choose `Physical-AI-for-Anyone-0.3.0.zip` for the packaged build. To run from source, install [uv](https://docs.astral.sh/uv/) and run the following commands in the project folder.
 
 ```powershell
 .\build.ps1 -Online

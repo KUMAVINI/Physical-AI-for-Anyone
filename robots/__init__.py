@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from robots.simple import G1
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 HOME = Path(__file__).resolve().parent.parent
 FILES = HOME / "files"          # the model of the robot, its walking policy and examples, all made by Unitree
 

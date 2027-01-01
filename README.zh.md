@@ -15,7 +15,7 @@
 
 使用 Windows x64 [发行版 ZIP](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) 时，解压后双击 `start.bat`。压缩包已包含 Python。
 
-本文介绍 `main` 分支。原始 v0.2.0 发行包不包含新版地图和主题。要体验这些功能，请下载源码并安装 [uv](https://docs.astral.sh/uv/)，然后在项目目录运行以下命令。
+**v0.3.0** 新增 3D 激光雷达和主题切换。打包版本的文件名为 `Physical-AI-for-Anyone-0.3.0.zip`。如需从源码运行，请安装 [uv](https://docs.astral.sh/uv/)，然后在项目目录执行以下命令。
 
 ```powershell
 .\build.ps1 -Online

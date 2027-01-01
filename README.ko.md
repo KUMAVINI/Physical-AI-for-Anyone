@@ -15,7 +15,7 @@ Windows에서 실행하는 Unitree G1 교육용 시뮬레이터입니다. 키보
 
 Windows x64용 [배포 ZIP](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases)을 쓰려면 압축을 풀고 `start.bat`을 실행하세요. Python 실행 환경이 포함되어 있습니다.
 
-이 문서는 `main`의 기능을 설명합니다. 기존 v0.2.0 배포판에는 새 지도와 테마가 없습니다. 지금 사용하려면 소스를 내려받고 [uv](https://docs.astral.sh/uv/)를 설치한 뒤 프로젝트 폴더에서 다음 명령을 실행하세요.
+3D 라이다와 테마 전환은 **v0.3.0**부터 지원합니다. 배포 파일명은 `Physical-AI-for-Anyone-0.3.0.zip`입니다. 소스에서 직접 실행하려면 [uv](https://docs.astral.sh/uv/)를 설치하고 프로젝트 폴더에서 다음 명령을 실행하세요.
 
 ```powershell
 .\build.ps1 -Online
