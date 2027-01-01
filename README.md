@@ -1,60 +1,62 @@
-# Physical-AI-for-Anyone
+# Physical AI for Anyone
 
 **English** · [한국어](README.ko.md) · [简体中文](README.zh.md)
 
-**Physical AI for everyone to try and learn, without a real robot**
+**Walk a humanoid through a room and map what it sees.**
 
-Physical AI is AI with a body, such as a robot. It perceives what is around it, decides what to do, and moves.
-This simulator for Windows lets you try and learn all of that without an expensive robot. Control the robot with the keyboard, teach a mission to an AI, and move it with Python. You can start without knowing how to code. The robot you can meet so far is the humanoid Unitree G1.
+Physical AI for Anyone is a Windows simulator for the Unitree G1. Drive the robot with the keyboard, teach it a mission by demonstration or work through nine Python lessons in the built-in editor. Physics and training run locally.
 
-![The robot recognises things in the living room with its head camera](docs/ai.en.jpg)
+![3D point cloud in dark mode](docs/map.en.jpg)
 
-> [!IMPORTANT]
-> **A simulation is not reality.** This program is for trying things out and learning, and it was not tested on a real robot. Code and AI made here may not work properly on a real robot. [How the simulation differs from reality](#how-the-simulation-differs-from-reality) explains the differences.
+> [!NOTE]
+> This independent educational project is unaffiliated with Unitree Robotics. It has not been validated on physical hardware.
 
-This is an unofficial hobby project. It has no connection with Unitree Robotics.
+## Quick start
 
-## Features
+For a packaged Windows x64 build, extract a [release ZIP](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) and run `start.bat`. The ZIP includes Python.
 
-| Feature | What it does |
+This guide describes `main`. The original v0.2.0 package predates the new maps and themes. To try them now, download the source, install [uv](https://docs.astral.sh/uv/) and run these commands from the project folder.
+
+```powershell
+.\build.ps1 -Online
+.\start.bat
+```
+
+Choose **Living room** and open **Map**. Walk forward with `W`, turn with `Q` or `E` and watch previously hidden surfaces appear.
+
+Tested on Windows 11. OpenGL 4.1 is recommended. A simpler renderer takes over when needed. Only the initial build requires internet access.
+
+## 3D LiDAR and 2D mapping
+
+| View | How to use it |
 |---|---|
-| **Keyboard control** | Walk, step sideways, turn. The robot keeps its own balance in a physics simulation |
-| **8 gestures** | Wave, bow, hands up, clap, shake hands, high five, hug, cheer |
-| **Physics experiments** | Click the robot or things to push them, make it fall, pause |
-| **4 maps, 3 missions** | Studio, soccer field, warehouse, living room. Balls, cones and boxes can be kicked and pushed |
-| **Head camera and lidar** | Shows live what the robot sees, which things it recognises, and how far away everything is |
-| **Imitation learning** | Your own demos train neural networks, and then the robot does the mission alone |
-| **Python** | Run code in the built-in editor and learn step by step with 9 lessons |
-| **Official Unitree SDK** | G1 code written for the official Python SDK runs on Windows |
-| **3 languages** | Korean, English and Simplified Chinese, for the window and the lessons |
-| **Completely offline** | No connection to the outside. All computing and training happens on your PC |
+| **3D · default** | Drag to orbit, scroll to zoom and double-click to reset the view. Colour represents height. **Save PLY** exports XYZ coordinates in metres. |
+| **2D · plan** | Mint marks obstacles, blue marks free space and orange traces your path. Dark areas are unknown. **Save PNG** includes the retained area at any zoom. |
 
-| Soccer field | Warehouse | Living room |
-|---|---|---|
-| ![Soccer field](docs/field.jpg) | ![Warehouse](docs/depot.jpg) | ![Living room](docs/living.jpg) |
+Opening Map starts scanning. Scanning continues across panels. Use **Stop scan** to freeze the results. **Clear map** clears both views and stops scanning. Save your work before switching or resetting the scene, as either clears the scan.
 
-## Getting started
+![2D path](docs/plan.en.jpg)
 
-1. Download the ZIP from the [Releases](https://github.com/KUMAVINI/Physical-AI-for-Anyone/releases) and extract it anywhere.
-2. Double-click `start.bat`.
+The level scanner at the head camera casts 360 horizontal directions across 32 elevations (−60° to +25°) within 5 m. Static surfaces retain up to 60,000 samples in 6 cm voxels. Moving objects use the latest scan. The separate 2D scan samples 720 directions 20 cm above the floor on a 40 × 40 m rolling grid with 10 cm cells.
 
-Python and everything else it needs is included, so there is nothing to install. If Windows says that it cannot verify the publisher when you start it for the first time, choose `Run`.
+The simulator supplies the pose and collision geometry. This model omits reflectivity, noise and SLAM pose estimation. Imitation learning still uses 13 forward range readings.
 
-| | |
+## Workspace
+
+Use the left rail to switch between Control, Code, AI and Map. Choose a language and light or dark theme at the top right. Both settings persist. Button feedback and page transitions follow the Windows animation setting.
+
+| Control | Imitation learning |
 |---|---|
-| System | 64-bit Windows. Tested on Windows 11 |
-| Graphics | A graphics card with OpenGL 4.1 is recommended. Without it, the program switches to simpler graphics on its own |
-| Memory | The program uses about 1.2 GB |
-| Disk | About 300 MB |
+| ![Control](docs/control.en.jpg) | ![Imitation learning](docs/ai.en.jpg) |
 
-## The window
+| How to use it | Workspace |
+|---|---|
+| Switch panels | `Ctrl+1` · `Ctrl+2` · `Ctrl+3` · `Ctrl+4` |
+| Toggle the side panel | `F9` |
+| Open Map from the simulation | `M` |
+| Reset camera | `C` |
 
-- **On the left** is the simulation. Its top left corner shows the state of the robot and the mission of the map.
-- **The buttons at the top right** change the map.
-- **The three tabs on the right** are `Control` for moving with buttons, `Code` for Python, and `AI` for the camera and the training.
-- **At the right end of the tabs** you can change the language. At first it follows the language of Windows.
-
-## How to use it
+## User guide
 
 ### 1. Control the robot
 
@@ -71,9 +73,13 @@ Click the simulation once, then use the keyboard. The buttons in the `Control` t
 | Stand it up after a fall | <kbd>R</kbd> |
 | Change the view | Drag the floor or the background, zoom with the mouse wheel |
 | Pause | <kbd>Space</kbd> |
-| Back to the start | `Reset map` in the `Control` tab |
+| Back to the start | `Reset map` below the simulation |
 
 A hard push really makes it fall. Compare that with a gentle one. The speed is limited to the range that was tested: forward 1.0, back 0.5, sideways 0.3 m/s, turning 34 degrees a second.
+
+| Soccer field | Warehouse | Living room |
+|---|---|---|
+| ![Soccer field](docs/field.jpg) | ![Warehouse](docs/depot.jpg) | ![Living room](docs/living.jpg) |
 
 ### 2. Maps and missions
 
@@ -118,6 +124,8 @@ The demos of each map are saved in the folder `my`. The trained networks are not
 
 Choose a lesson in the `Code` tab and press <kbd>F5</kbd>. The robot in the window moves right away.
 
+**Editor** · Save with `Ctrl+S`, find with `Ctrl+F`, go to the next match with `F3` and close search with `Esc`. Click Output to collapse it. Running a script opens it again.
+
 ```python
 from robots import G1
 
@@ -128,7 +136,7 @@ robot.walk(1)       # 1 m forward
 robot.turn(90)      # 90 degrees to the left
 ```
 
-![A lesson running in the Code tab](docs/code.en.jpg)
+![The Code tab and its output panel](docs/code.en.jpg)
 
 | Lesson | What you learn |
 |---|---|
@@ -198,7 +206,7 @@ Things that work in a simulation often fail on a real robot. This is called the 
 | | This program | Reality |
 |---|---|---|
 | Recognising things | The simulator itself gives the correct names and places of things (only lesson 9 finds them in the pixels) | An AI has to find them in camera pictures, and it can be wrong or miss some |
-| Sensors | No noise and no delay. The lidar only measures at a height of 20 cm above the floor | There are noise, delay, reflections and hidden things |
+| Sensors | No noise and no delay. The 3D mapper and planar AI sensor run separately | There are noise, delay, reflections and hidden things |
 | Floor and things | A perfectly flat and hard floor, things with simple shapes | There are steps, slippery places, things that bend or dent, and people who move suddenly |
 | Body of the robot | Heat of the motors, battery, wear and play of the parts are not computed | The same command gives different movements depending on the state of the body |
 | Walking and gestures | A reinforcement learning policy published by Unitree with a speed correction, and newly made gestures | The software of the real product is different |
@@ -265,6 +273,8 @@ runtime\python.exe -m unittest discover tests
 | `robots/maps.py` | Maps and missions. A new map is a subclass of `Map` |
 | `robots/things.py`, `robots/looks.py` | Shapes and surfaces of furniture, racks, forklift and goal |
 | `robots/artist.py` | The renderer, and the simpler one for PCs that cannot run it |
+| `robots/mapping.py`, `robots/cloud.py` | 2D occupancy grid and 3D point cloud |
+| `robots/motion.py` | Button feedback and page transitions |
 | `robots/eyes.py`, `robots/learner.py` | Head camera and lidar, imitation learning |
 | `robots/simple.py` | The commands of `G1()` |
 | `robots/window.py`, `robots/lab.py` | The window, the AI tab |

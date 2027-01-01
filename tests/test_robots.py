@@ -270,6 +270,71 @@ class Maps(unittest.TestCase):
                 self.assertTrue(self.brain.reached)
                 self.assertIn(MAPS[name].praise, self.brain.speech)
 
+    def test_xyz_returns_and_binary_export(self):
+        from robots.mapping import Survey
+        from robots.cloud import RAYS
+        self.brain.enter("living")
+        survey = Survey()
+        survey.scan(self.brain)
+        cloud = survey.cloud
+        self.assertEqual(RAYS.shape,(11520,3))
+        self.assertTrue(np.isfinite(cloud.points).all())
+        self.assertLess(cloud.points[:,2].min(), .01)
+        self.assertGreater(cloud.points[:,2].max(), 1.5)
+        self.assertLessEqual(np.linalg.norm(cloud.points-cloud.sensor,axis=1).max(), 5.00001)
+        for i in range(0,len(RAYS),91):
+            d = self.brain.eyes.ray(cloud.sensor,RAYS[i])
+            distance = d if d >= 0 else np.inf
+            if RAYS[i,2] < 0:
+                distance = min(distance, -cloud.sensor[2]/RAYS[i,2])
+            if distance <= 5:
+                self.assertAlmostEqual(cloud.dist[i],distance)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"points.ply"
+            cloud.export(path)
+            header,raw = path.read_bytes().split(b"end_header\n")
+            self.assertIn(f"element vertex {len(cloud.points)}".encode(),header)
+            np.testing.assert_array_equal(np.frombuffer(raw,"<f4").reshape(-1,3),cloud.points)
+        survey.clear()
+        self.assertEqual(len(cloud.points),0)
+
+    def test_survey_ranges_and_resets(self):
+        from robots.mapping import Survey, ANGLES, HIT, FREE, UNKNOWN
+        survey = Survey()
+        for name in MAPS:
+            self.brain.enter(name)
+            survey.scan(self.brain)
+            self.assertEqual(survey.scans, 1)
+            expected = self.brain.eyes.ranges(ANGLES - survey.yaw)
+            actual = np.where(survey.distances < 0, 5, np.minimum(survey.distances, 5))
+            np.testing.assert_allclose(actual, expected, atol=1e-8)
+            self.assertTrue((survey.grid == FREE).any())
+            if name == "living":
+                self.assertTrue((survey.grid == HIT).any())
+        survey.scan(self.brain)
+        self.assertEqual(survey.scans, 2)
+        self.brain.home()
+        survey.scan(self.brain)
+        self.assertEqual(survey.scans, 1)
+        survey.clear()
+        self.assertTrue((survey.grid == UNKNOWN).all())
+
+    def test_survey_accumulates_without_seeing_through_walls(self):
+        from robots.mapping import Survey, N, SIZE, FREE, HIT, UNKNOWN
+        survey, mid = Survey(), SIZE//2
+        survey.integrate([0,0],0,np.ones(N))
+        self.assertEqual(survey.grid[mid-10,mid],HIT)
+        self.assertEqual(survey.grid[mid-14,mid],UNKNOWN)
+        survey.integrate([3,0],0,np.ones(N))
+        self.assertEqual(survey.grid[mid,mid],FREE)
+        self.assertEqual(survey.grid[mid-30,mid],FREE)
+        survey.integrate([3,0],0,np.full(N,-1.))
+        self.assertEqual(survey.grid[mid-10,mid],FREE)
+        for point in ([15,0], [0,-15], [-60,70]):
+            survey.integrate(point,0,np.full(N,-1.))
+            self.assertEqual(survey.grid[mid,mid],FREE)
+            self.assertEqual(survey.grid[0,0],UNKNOWN)
+
     def test_camera_and_laser(self):
         self.brain.enter("depot")
         self.wait(1)
@@ -476,6 +541,70 @@ class Screen(unittest.TestCase):
         self.assertEqual([title[:2] for title in titles if title[1:2] == "."], [f"{i}." for i in range(1, 10)])
         self.assertEqual(sum(title.startswith("공식 예제") for title in titles), 5)
         self.assertEqual(scripts.choice.currentText(), "1. 인사하기")
+        screen.pages.button(3).click()
+        self.assertTrue(screen.survey.active)
+        self.assertGreater(screen.survey.scans, 0)
+        self.assertTrue(screen.mapping.orbit.isVisible())
+        screen.mapping.orbit.zoom(.8)
+        wait(lambda: abs(screen.mapping.orbit.span-8.4)<.01)
+        screen.mapping.mode[0].click()
+        self.assertTrue(screen.mapping.plot.isVisible())
+        screen.mapping.zoom(-4)
+        self.assertEqual(screen.mapping.plot.span, 8)
+        screen.mapping.toggle.click()
+        self.assertFalse(screen.survey.active)
+        self.assertTrue(screen.mapping.plot.export(str(folder / "map.png")))
+        self.assertEqual(window.QImage(str(folder / "map.png")).width(), 1200)
+        screen.mapping.erase()
+        self.assertEqual(screen.survey.scans, 0)
+        screen.select_page(2)
+        self.assertTrue(view.laser)
+        screen.panel_button.click()
+        self.assertTrue(screen.side.isHidden())
+        self.assertFalse(view.laser)
+        screen.select_page(1)
+        self.assertFalse(screen.side.isHidden())
+        self.assertTrue(screen.pause.isVisible())
+        screen.pause.click()
+        self.assertTrue(brain.paused)
+        self.assertIn("재생", screen.pause.text())
+        screen.pause.click()
+        self.assertFalse(brain.paused)
+        screen.theme_file = folder / "theme.txt"
+        previous = screen.dark
+        screen.theme.click()
+        self.assertNotEqual(screen.dark,previous)
+        self.assertEqual(screen.theme_file.read_text(),"dark" if screen.dark else "light")
+        screen.theme.click()
+        scripts.fold.click()
+        wait(scripts.out.isHidden)
+        scripts.fold.click()
+        wait(lambda: scripts.out.isVisible() and scripts.out.maximumHeight()>10000)
+        screen.select_page(0)
+        brain.paused = True
+        view.reset_camera()
+        first = view.frame(320, 240)
+        self.assertIs(view.frame(320, 240), first)
+        view.camera.azimuth += 15
+        self.assertIsNot(view.frame(320, 240), first)
+        view.reset_camera()
+        brain.paused = False
+        view.frame(320, 240)
+        self.assertIsNone(view.cached_frame)
+        scripts.open_search()
+        scripts.search.setText("robot.wave")
+        scripts.find_next()
+        self.assertEqual(scripts.editor.textCursor().selectedText(), "robot.wave")
+        scripts.hide_search()
+        scripts.editor.insertPlainText("robot.wave")
+        scripts.editor.insertPlainText("  ")
+        draft = scripts.editor.toPlainText()
+        scripts.reload()
+        self.assertEqual(scripts.editor.toPlainText(), draft)
+        scripts.save_now()
+        self.assertFalse(scripts.editor.document().isModified())
+        self.assertEqual(scripts.file.read_text(encoding="utf-8"), draft)
+        scripts.reset.click()
         scripts.editor.setPlainText("from robots import G1\nrobot = G1()\nrobot.wlak(1)\n")
         scripts.toggle()
         wait(lambda: "3번째 줄" in scripts.out.toPlainText())
@@ -562,7 +691,8 @@ class Screen(unittest.TestCase):
         self.assertEqual(brain.speech, "미션 클리어!")
         self.assertTrue(screen.lab.does.text().startswith("행동: "))
         self.assertGreater(screen.lab.sight.height(), 300)
-        colour = screen.lab.sight.grab().toImage().pixelColor(200, 320)
+        camera = screen.lab.sight.grab().toImage()
+        colour = camera.pixelColor(camera.width() // 2, camera.height() - 5)
         self.assertGreater(colour.red() + colour.green() + colour.blue(), 120)      # the floor in front of the robot
         wait(lambda: "끝" in scripts.out.toPlainText())         # otherwise it would start again
         brain.home()

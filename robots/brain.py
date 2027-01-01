@@ -38,6 +38,7 @@ class Brain(threading.Thread):
         self.state, self.place = LowState(5), unitree_go_msg_dds__SportModeState_()     # 5: the G1 with 29 joints
         self.speech, self.spoken, self.volume = "", 0., 80
         self.folder, self.learners, self.random = folder, {}, np.random.default_rng()       # demonstrations of each map
+        self.scene_id = 0
         self.enter("studio")
         services = {"sport": self.sport, "arm": self.arm, "motion_switcher": self.switcher, "voice": self.voice,
                     "simulator": self.simulator}
@@ -71,6 +72,7 @@ class Brain(threading.Thread):
     def home(self, random=None):
         """The robot and all things back to the beginning, or somewhere else with `random`."""
         with self.lock:
+            self.scene_id += 1
             self.robot.start(random)
             self.reached, self.began, self.bumps, self.touched, self.record = 0., self.now, 0, False, ([], [])
             self.get_up()

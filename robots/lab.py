@@ -2,7 +2,7 @@
 import threading
 from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QMessageBox, QPushButton, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QMessageBox, QProgressBar, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 from robots import language
 from robots.eyes import HIGH, WIDE
 from robots.language import tr
@@ -55,15 +55,12 @@ class Lab(QWidget):
         self.learn = QPushButton(tr("2  AI 학습"), clicked=self.train)
         self.alone = QPushButton(tr("3  AI 자동 실행"), checkable=True, clicked=lambda on: self.teach("try" if on else ""))
         self.forget = QPushButton(tr("데모 삭제"), clicked=self.clear)
+        self.show_it.setObjectName("record")
+        self.forget.setObjectName("danger")
+        self.does.setObjectName("readout")
         layout, row, last = QVBoxLayout(self, spacing=7), QHBoxLayout(), QHBoxLayout()
         layout.setContentsMargins(16, 12, 16, 14)
-        layout.addWidget(QLabel(tr("헤드 카메라"), objectName="head"))
-        layout.addWidget(self.sight)
-        layout.addWidget(self.seen)
-        layout.addWidget(self.does)
         layout.addWidget(QLabel(tr("모방 학습"), objectName="head"))
-        layout.addWidget(QLabel(tr("키보드로 미션을 세 번쯤 직접 해 보세요. AI가 그 데모로 학습해서 처음 보는 위치에서도 혼자 해냅니다."),
-                                objectName="small", wordWrap=True))
         for button in (self.show_it, self.learn, self.alone):
             button.setFocusPolicy(Qt.FocusPolicy.NoFocus)       # the keys stay with the robot
             row.addWidget(button, 1)
@@ -72,7 +69,17 @@ class Lab(QWidget):
         last.addWidget(self.lessons, 1)
         last.addWidget(self.forget)
         layout.addLayout(last)
+        self.progress = QProgressBar(minimum=0, maximum=100, textVisible=False)
+        self.progress.setFixedHeight(6)
+        self.progress.hide()
+        layout.addWidget(self.progress)
         layout.addWidget(self.result)
+        layout.addWidget(QLabel(tr("헤드 카메라"), objectName="head"))
+        layout.addWidget(self.sight)
+        layout.addWidget(self.seen)
+        layout.addWidget(self.does)
+        layout.addWidget(QLabel(tr("키보드로 미션을 세 번쯤 직접 해 보세요. AI가 그 데모로 학습해서 처음 보는 위치에서도 혼자 해냅니다."),
+                                objectName="small", wordWrap=True))
         layout.addStretch()
         layout.addWidget(QLabel(tr("피지컬 AI는 인식, 판단, 행동을 반복합니다. 여기서는 신경망이 1초에 10번, 센서 값 21개(물건의 방향과 거리, "
                                    "라이다)를 속도 3개(앞뒤, 좌우, 회전)로 바꿉니다. 물건의 이름과 위치는 시뮬레이터가 알려 주는 값입니다."),
@@ -117,7 +124,9 @@ class Lab(QWidget):
                              tr("데모 {}개, {:.0f}초", count, learner.seconds) if count else
                              tr("성공할 때마다 데모가 하나씩 저장됩니다.") if brain.study == "show" else tr("아직 데모가 없어요."))
         part, first, now = learner.progress
+        self.progress.setVisible(self.busy)
         if self.busy:
+            self.progress.setValue(round(100 * part))
             self.result.setText(tr("학습 중 {:.0%}: 데모와의 오차 {:.2f} → {:.2f}", part, first, now))
         elif brain.study == "try":
             self.result.setText(tr("AI 자동 실행: {}번 중 {}번 성공", brain.tries, brain.right) if brain.tries else tr("AI 자동 실행 중"))
@@ -125,6 +134,8 @@ class Lab(QWidget):
             self.result.setText(tr("학습 완료 (오차 {:.2f} → {:.2f}). 3번을 눌러 보세요. 잘 못하면 데모를 더 녹화하고 다시 학습하면 됩니다.", first, now))
         else:
             self.result.setText("")
+
+        self.result.setVisible(bool(self.result.text()))
 
     def teach(self, how):
         self.brain.teach(how)
